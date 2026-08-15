@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" preserveAspectRatio="xMinYMid meet">
+  <defs>
+    <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#E7C877"/>
+      <stop offset="60%" stop-color="#C9A961"/>
+      <stop offset="100%" stop-color="#9E8342"/>
+    </linearGradient>
+  </defs>
+  <!-- Au badge -->
+  <g transform="translate(8,12)">
+    <rect x="0" y="0" width="72" height="72" rx="8" fill="#1C1F26"/>
+    <text x="36" y="46" font-family="Segoe UI, Arial, sans-serif" font-size="30"
+          font-weight="600" fill="url(#goldFill)" text-anchor="middle">Au</text>
+    <text x="36" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="9"
+          fill="#C9A961" text-anchor="middle" letter-spacing="1">79 · 196.97</text>
+  </g>
+  <!-- Wordmark -->
+  <g transform="translate(96,0)">
+    <text x="0" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="36"
+          font-weight="300" fill="#1C1F26" letter-spacing="4">AURUM</text>
+    <text x="0" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="11"
+          font-weight="400" fill="#8A8578" letter-spacing="3">PRIVATE &amp; COMMERCIAL BANK</text>
+  </g>
+</svg>

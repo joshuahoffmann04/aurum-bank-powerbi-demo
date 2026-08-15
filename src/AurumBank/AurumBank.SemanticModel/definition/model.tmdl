@@ -1,0 +1,13 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["_Parameters","bronze_Segments","bronze_Industries","bronze_Products","bronze_GLAccounts","bronze_Branches","bronze_Employees","bronze_Customers","bronze_Accounts","bronze_Transactions","bronze_LoanPortfolio","bronze_AuMSnapshots","bronze_GeneralLedger","bronze_RiskMetrics","silver_Segments","silver_Industries","silver_Products","silver_GLAccounts","silver_Branches","silver_Employees","silver_Customers","silver_Accounts","silver_Transactions","silver_LoanPortfolio","silver_AuMSnapshots","silver_GeneralLedger","silver_RiskMetrics","DimDate","DimSegment","DimIndustry","DimProduct","DimAccount","DimBranch","DimEmployee","DimCustomer","FactGL","FactTransactions","FactLoanPortfolio","FactAuM","FactRiskMetrics"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBIDesktopVersion = 2.140.0
