@@ -1,0 +1,42 @@
+table FactRiskMetrics
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+	column CET1Quote
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: average
+		sourceColumn: CET1Ratio
+
+	column LCR
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: average
+		sourceColumn: LCR
+
+	column NSFR
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: average
+		sourceColumn: NSFR
+
+	column RWA
+		dataType: decimal
+		formatString: "#.##0 €;-#.##0 €;–"
+		summarizeBy: sum
+		sourceColumn: RWA
+
+	partition FactRiskMetrics = m
+		mode: import
+		source =
+				let
+					Silver = silver_RiskMetrics,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"SnapshotDate", type date}, {"CET1Ratio", type number},
+						 {"LCR", type number}, {"NSFR", type number}, {"RWA", Currency.Type}})
+				in
+					Typed

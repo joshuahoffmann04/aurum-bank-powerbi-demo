@@ -1,0 +1,48 @@
+table FactAuM
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column AuM
+		dataType: decimal
+		formatString: "#.##0 €;-#.##0 €;–"
+		summarizeBy: sum
+		sourceColumn: AuMAmount
+
+	column Anlageklasse
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AssetClass
+
+	column NettoZufluss
+		dataType: decimal
+		formatString: "#.##0 €;-#.##0 €;–"
+		summarizeBy: sum
+		sourceColumn: NetInflow
+
+	partition FactAuM = m
+		mode: import
+		source =
+				let
+					Silver = silver_AuMSnapshots,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"SnapshotDate", type date}, {"CustomerKey", Int64.Type},
+						 {"EmployeeKey", Int64.Type}, {"AuMAmount", Currency.Type},
+						 {"AssetClass", type text}, {"NetInflow", Currency.Type}})
+				in
+					Typed

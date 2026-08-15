@@ -1,0 +1,72 @@
+table FactTransactions
+
+	column TransactionKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: TransactionKey
+
+	column Datum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: Date
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column BranchKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: BranchKey
+
+	column Betrag
+		dataType: decimal
+		formatString: "#.##0,00 €;-#.##0,00 €;–"
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	column Transaktionstyp
+		dataType: string
+		summarizeBy: none
+		sourceColumn: TransactionType
+
+	column Kanal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column Vorzeichen
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Vorzeichen
+
+	partition FactTransactions = m
+		mode: import
+		source =
+				let
+					Silver = silver_Transactions,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"TransactionKey", Int64.Type}, {"Date", type date},
+						 {"AccountKey", Int64.Type}, {"CustomerKey", Int64.Type},
+						 {"ProductKey", Int64.Type}, {"BranchKey", Int64.Type},
+						 {"Amount", Currency.Type}, {"TransactionType", type text},
+						 {"Channel", type text}, {"Vorzeichen", type text}})
+				in
+					Typed

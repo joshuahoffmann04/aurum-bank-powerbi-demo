@@ -1,0 +1,29 @@
+table FactGL
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column Betrag
+		dataType: decimal
+		formatString: "#.##0 €;-#.##0 €;–"
+		summarizeBy: sum
+		sourceColumn: Amount
+
+	partition FactGL = m
+		mode: import
+		source =
+				let
+					Silver = silver_GeneralLedger,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"SnapshotDate", type date}, {"AccountKey", Int64.Type}, {"Amount", Currency.Type}})
+				in
+					Typed

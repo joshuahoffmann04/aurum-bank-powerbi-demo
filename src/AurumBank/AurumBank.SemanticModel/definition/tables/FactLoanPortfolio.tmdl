@@ -1,0 +1,85 @@
+table FactLoanPortfolio
+
+	column LoanKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LoanKey
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column SegmentKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+	column Ursprungsbetrag
+		dataType: decimal
+		formatString: "#.##0 €;-#.##0 €;–"
+		summarizeBy: sum
+		sourceColumn: OriginalAmount
+
+	column Restschuld
+		dataType: decimal
+		formatString: "#.##0 €;-#.##0 €;–"
+		summarizeBy: sum
+		sourceColumn: OutstandingAmount
+
+	column Zinssatz
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: average
+		sourceColumn: InterestRate
+
+	column Endfälligkeit
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: MaturityDate
+
+	column Rating
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RatingGrade
+
+	column IstNPL
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IsNonPerforming
+
+	column NPLKennzeichen
+		dataType: string
+		summarizeBy: none
+		sourceColumn: NPLKennzeichen
+
+	partition FactLoanPortfolio = m
+		mode: import
+		source =
+				let
+					Silver = silver_LoanPortfolio,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"LoanKey", Int64.Type}, {"SnapshotDate", type date},
+						 {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type},
+						 {"SegmentKey", type text}, {"OriginalAmount", Currency.Type},
+						 {"OutstandingAmount", Currency.Type}, {"InterestRate", type number},
+						 {"MaturityDate", type date}, {"RatingGrade", type text},
+						 {"IsNonPerforming", type logical}, {"NPLKennzeichen", type text}})
+				in
+					Typed
