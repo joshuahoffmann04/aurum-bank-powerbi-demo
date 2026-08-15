@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "header_overview",
+  "position": { "x": 260, "y": 24, "z": 1000, "height": 60, "width": 1156 },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [{
+        "properties": {
+          "paragraphs": [
+            {
+              "horizontalTextAlignment": "left",
+              "textRuns": [
+                { "value": "Executive Overview", "textStyle": { "fontSize": "22pt", "fontFamily": "Segoe UI Light", "color": "#1C1F26" } }
+              ]
+            },
+            {
+              "horizontalTextAlignment": "left",
+              "textRuns": [
+                { "value": "Aurum Private & Commercial Bank · Stand 31.12.2025", "textStyle": { "fontSize": "10pt", "fontFamily": "Segoe UI", "color": "#8A8578" } }
+              ]
+            }
+          ]
+        }
+      }]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "donut_segment_split",
+  "position": { "x": 1040, "y": 250, "z": 400, "height": 300, "width": 376 },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "DimSegment" } }, "Property": "Segment" } } }
+          ]
+        },
+        "Y": {
+          "projections": [
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "Transaktionsvolumen" } } }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [{ "properties": { "text": { "expr": { "Literal": { "Value": "'Transaktionsvolumen nach Segment'" } } }, "fontSize": 12 } }],
+      "legend": [{ "properties": { "position": { "expr": { "Literal": { "Value": "'Right'" } } }, "fontSize": 9 } }],
+      "dataPoint": [
+        { "properties": { "fillColor": { "solid": { "color": "#C9A961" } } }, "selector": { "id": 0 } },
+        { "properties": { "fillColor": { "solid": { "color": "#2E5C6E" } } }, "selector": { "id": 1 } },
+        { "properties": { "fillColor": { "solid": { "color": "#7A9B76" } } }, "selector": { "id": 2 } }
+      ]
+    }
+  }
+}

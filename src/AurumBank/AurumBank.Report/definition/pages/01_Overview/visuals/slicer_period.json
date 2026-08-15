@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "slicer_period",
+  "position": { "x": 780, "y": 110, "z": 300, "height": 110, "width": 240 },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            { "field": { "Column": { "Expression": { "SourceRef": { "Entity": "DimDate" } }, "Property": "Jahr" } } }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [{ "properties": { "mode": { "expr": { "Literal": { "Value": "'Basic'" } } }, "style": { "expr": { "Literal": { "Value": "'Dropdown'" } } } } }],
+      "header": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "fontColor": { "solid": { "color": "#8A8578" } }, "background": { "solid": { "color": "#FFFFFF" } }, "fontFamily": "Segoe UI", "fontSize": 10, "text": { "expr": { "Literal": { "Value": "'Berichtsjahr'" } } } } }],
+      "items": [{ "properties": { "fontColor": { "solid": { "color": "#1C1F26" } }, "background": { "solid": { "color": "#FFFFFF" } }, "fontFamily": "Segoe UI", "fontSize": 11 } }],
+      "selection": [{ "properties": { "singleSelect": { "expr": { "Literal": { "Value": "true" } } }, "showSelectAll": { "expr": { "Literal": { "Value": "false" } } } } }]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "kpi_aum",
+  "position": { "x": 1060, "y": 110, "z": 300, "height": 110, "width": 180 },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            { "field": { "Measure": { "Expression": { "SourceRef": { "Entity": "_Measures" } }, "Property": "AuM" } } }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "background": [{ "properties": { "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 } }],
+      "border": [{ "properties": { "show": { "expr": { "Literal": { "Value": "false" } } }, "radius": 8 } }],
+      "categoryLabels": [{ "properties": { "show": { "expr": { "Literal": { "Value": "true" } } }, "color": { "solid": { "color": "#8A8578" } }, "fontSize": 10, "text": { "expr": { "Literal": { "Value": "'AuM (Wealth)'" } } } } }],
+      "labels": [{ "properties": { "color": { "solid": { "color": "#1C1F26" } }, "fontSize": 24, "fontFamily": "Segoe UI Light", "labelDisplayUnits": { "expr": { "Literal": { "Value": "1000000000" } } }, "labelPrecision": { "expr": { "Literal": { "Value": "1" } } } } }]
+    }
+  }
+}
