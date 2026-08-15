@@ -1,0 +1,190 @@
+table '_Measures'
+
+	measure 'Bilanzsumme' =
+			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "1000")
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 01 Base
+
+	measure 'Eigenkapital' =
+			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "3000")
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 01 Base
+
+	measure 'RWA' =
+			AVERAGE(FactRiskMetrics[RWA])
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 01 Base
+
+	measure 'Kundeneinlagen' =
+			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "2100")
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 01 Base
+
+	measure 'Zinsüberschuss' =
+			VAR interestIncome = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Interest Income")
+			VAR interestExpense = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Interest Expense")
+			RETURN interestIncome - interestExpense
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 02 GuV
+
+	measure 'Provisionsüberschuss' =
+			VAR commissionIncome = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Commission Income")
+			VAR commissionExpense = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Commission Expense")
+			RETURN commissionIncome - commissionExpense
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 02 GuV
+
+	measure 'Verwaltungsaufwand' =
+			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "OpEx", DimAccount[Elternkonto] = BLANK())
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 02 GuV
+
+	measure 'Risikovorsorge' =
+			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Risk")
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 02 GuV
+
+	measure 'Ergebnis vor Steuern' =
+			[Zinsüberschuss] + [Provisionsüberschuss] - [Verwaltungsaufwand] - [Risikovorsorge]
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 02 GuV
+
+	measure 'Cost-Income-Ratio' =
+			DIVIDE([Verwaltungsaufwand], [Zinsüberschuss] + [Provisionsüberschuss])
+		formatString: 0.0%
+		displayFolder: 02 GuV
+
+	measure 'Return on Equity' =
+			DIVIDE([Ergebnis vor Steuern], [Eigenkapital])
+		formatString: 0.00%
+		displayFolder: 02 GuV
+
+	measure 'Aktive Kunden' =
+			CALCULATE(DISTINCTCOUNT(DimCustomer[CustomerKey]), DimCustomer[AktivStatus] = "Aktiv")
+		formatString: "#.##0"
+		displayFolder: 03 Retail
+
+	measure 'Neukunden LTM' =
+			VAR lastDay = MAX(DimDate[Date])
+			VAR firstDay = EDATE(lastDay, -12) + 1
+			RETURN CALCULATE(
+				DISTINCTCOUNT(DimCustomer[CustomerKey]),
+				DimCustomer[Beitrittsdatum] >= firstDay && DimCustomer[Beitrittsdatum] <= lastDay
+			)
+		formatString: "#.##0"
+		displayFolder: 03 Retail
+
+	measure 'Kontobestand Retail' =
+			CALCULATE(SUM(FactTransactions[Betrag]),
+				CROSSFILTER(FactTransactions[CustomerKey], DimCustomer[CustomerKey], BOTH),
+				DimSegment[SegmentKey] = "RET"
+			)
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 03 Retail
+
+	measure 'Kreditvolumen Retail' =
+			CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SegmentKey] = "RET")
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 03 Retail
+
+	measure 'Transaktionsvolumen' =
+			SUM(FactTransactions[Betrag])
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 03 Retail
+
+	measure 'Anzahl Transaktionen' =
+			COUNTROWS(FactTransactions)
+		formatString: "#.##0"
+		displayFolder: 03 Retail
+
+	measure 'Firmenkredit-Exposure' =
+			CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SegmentKey] = "COR")
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 04 Corporate
+
+	measure 'NPL-Quote' =
+			VAR nplExposure = CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[IstNPL] = TRUE())
+			VAR totalExposure = SUM(FactLoanPortfolio[Restschuld])
+			RETURN DIVIDE(nplExposure, totalExposure)
+		formatString: 0.00%
+		displayFolder: 04 Corporate
+
+	measure 'Top-20-Exposure' =
+			VAR topLoans = TOPN(20, VALUES(FactLoanPortfolio[LoanKey]), [Firmenkredit-Exposure], DESC)
+			RETURN CALCULATE([Firmenkredit-Exposure], KEEPFILTERS(topLoans))
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 04 Corporate
+
+	measure 'AuM' =
+			AVERAGEX(VALUES(DimDate[Date]), CALCULATE(SUM(FactAuM[AuM])))
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 05 Wealth
+
+	measure 'Netto-Zufluss AuM' =
+			SUM(FactAuM[NettoZufluss])
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 05 Wealth
+
+	measure 'AuM YTD' =
+			TOTALYTD([AuM], DimDate[Date])
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 05 Wealth
+
+	measure 'CET1-Quote' =
+			AVERAGE(FactRiskMetrics[CET1Quote])
+		formatString: 0.00%
+		displayFolder: 06 Risk
+
+	measure 'LCR' =
+			AVERAGE(FactRiskMetrics[LCR])
+		formatString: 0.00%
+		displayFolder: 06 Risk
+
+	measure 'NSFR' =
+			AVERAGE(FactRiskMetrics[NSFR])
+		formatString: 0.00%
+		displayFolder: 06 Risk
+
+	measure 'RWA-Dichte' =
+			DIVIDE([RWA], [Bilanzsumme])
+		formatString: 0.00%
+		displayFolder: 06 Risk
+
+	measure 'Zinsüberschuss YoY' =
+			VAR curr = [Zinsüberschuss]
+			VAR prev = CALCULATE([Zinsüberschuss], SAMEPERIODLASTYEAR(DimDate[Date]))
+			RETURN DIVIDE(curr - prev, prev)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 07 Time Intelligence
+
+	measure 'Bilanzsumme YoY' =
+			VAR curr = [Bilanzsumme]
+			VAR prev = CALCULATE([Bilanzsumme], SAMEPERIODLASTYEAR(DimDate[Date]))
+			RETURN DIVIDE(curr - prev, prev)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 07 Time Intelligence
+
+	measure 'Ergebnis YTD' =
+			TOTALYTD([Ergebnis vor Steuern], DimDate[Date])
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 07 Time Intelligence
+
+	measure 'Kreditvolumen LTM' =
+			VAR lastDay = MAX(DimDate[Date])
+			VAR firstDay = EDATE(lastDay, -12) + 1
+			RETURN CALCULATE(
+				SUM(FactLoanPortfolio[Restschuld]),
+				DimDate[Date] >= firstDay && DimDate[Date] <= lastDay
+			)
+		formatString: "#.##0 €;-#.##0 €;–"
+		displayFolder: 07 Time Intelligence
+
+	partition '_Measures' = m
+		mode: import
+		source =
+				let
+					Source = #table({"Dummy"}, {})
+				in
+					Source
+
+	annotation PBI_ResultType = Table
