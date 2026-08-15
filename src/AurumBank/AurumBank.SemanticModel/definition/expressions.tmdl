@@ -1,7 +1,5 @@
 expression SourcePath = "..\..\..\..\data\AurumBank_RawData.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
-/// Shared helper: loads a single sheet from the source workbook as a table with promoted headers.
-/// The path is resolved relative to the PBIP file (Power BI supports relative Excel paths in PBIP).
 expression fnLoadSheet =
 		let
 			LoadSheet = (sheetName as text) as table =>
@@ -14,3 +12,97 @@ expression fnLoadSheet =
 		in
 			LoadSheet
 	meta [IsParameterQuery=false]
+
+/// === BRONZE (raw loads, no transformation) ===
+expression bronze_Segments      = fnLoadSheet("Segments")      meta [PBI_ResultType="Table"]
+expression bronze_Industries    = fnLoadSheet("Industries")    meta [PBI_ResultType="Table"]
+expression bronze_Products      = fnLoadSheet("Products")      meta [PBI_ResultType="Table"]
+expression bronze_GLAccounts    = fnLoadSheet("GLAccounts")    meta [PBI_ResultType="Table"]
+expression bronze_Branches      = fnLoadSheet("Branches")      meta [PBI_ResultType="Table"]
+expression bronze_Employees     = fnLoadSheet("Employees")     meta [PBI_ResultType="Table"]
+expression bronze_Customers     = fnLoadSheet("Customers")     meta [PBI_ResultType="Table"]
+expression bronze_Accounts      = fnLoadSheet("Accounts")      meta [PBI_ResultType="Table"]
+expression bronze_Transactions  = fnLoadSheet("Transactions")  meta [PBI_ResultType="Table"]
+expression bronze_LoanPortfolio = fnLoadSheet("LoanPortfolio") meta [PBI_ResultType="Table"]
+expression bronze_AuMSnapshots  = fnLoadSheet("AuMSnapshots")  meta [PBI_ResultType="Table"]
+expression bronze_GeneralLedger = fnLoadSheet("GeneralLedger") meta [PBI_ResultType="Table"]
+expression bronze_RiskMetrics   = fnLoadSheet("RiskMetrics")   meta [PBI_ResultType="Table"]
+
+/// === SILVER (cleansing, enrichment, business rules) ===
+expression silver_Segments =
+		let Src = bronze_Segments, T = Table.TransformColumns(Src, {{"SegmentName", Text.Trim, type text}}) in T
+	meta [PBI_ResultType="Table"]
+
+expression silver_Industries =
+		let Src = bronze_Industries, T = Table.TransformColumns(Src, {{"IndustryName", Text.Trim, type text}}) in T
+	meta [PBI_ResultType="Table"]
+
+expression silver_Products =
+		let Src = bronze_Products, T = Table.TransformColumns(Src, {{"ProductName", Text.Trim, type text}}) in T
+	meta [PBI_ResultType="Table"]
+
+expression silver_GLAccounts =
+		let
+			Src = bronze_GLAccounts,
+			WithLevel = Table.AddColumn(Src, "AccountLevel",
+				each if [AccountParent] = null then 1 else 2, Int64.Type)
+		in
+			WithLevel
+	meta [PBI_ResultType="Table"]
+
+expression silver_Branches =
+		let
+			Src = bronze_Branches,
+			Trimmed = Table.TransformColumns(Src, {{"City", Text.Trim, type text}, {"Region", Text.Trim, type text}})
+		in
+			Trimmed
+	meta [PBI_ResultType="Table"]
+
+expression silver_Employees =
+		let Src = bronze_Employees, T = Table.TransformColumns(Src, {{"EmployeeName", Text.Trim, type text}}) in T
+	meta [PBI_ResultType="Table"]
+
+expression silver_Customers =
+		let
+			Src = bronze_Customers,
+			Trimmed = Table.TransformColumns(Src, {{"CustomerName", Text.Trim, type text}}),
+			WithActiveText = Table.AddColumn(Trimmed, "AktivStatus",
+				each if [IsActive] then "Aktiv" else "Inaktiv", type text)
+		in
+			WithActiveText
+	meta [PBI_ResultType="Table"]
+
+expression silver_Accounts =
+		let
+			Src = bronze_Accounts,
+			Cleaned = Table.SelectRows(Src, each [InitialBalance] <> null)
+		in
+			Cleaned
+	meta [PBI_ResultType="Table"]
+
+expression silver_Transactions =
+		let
+			Src = bronze_Transactions,
+			WithSign = Table.AddColumn(Src, "Vorzeichen",
+				each if [Amount] >= 0 then "Zufluss" else "Abfluss", type text)
+		in
+			WithSign
+	meta [PBI_ResultType="Table"]
+
+expression silver_LoanPortfolio =
+		let
+			Src = bronze_LoanPortfolio,
+			WithNPLFlag = Table.AddColumn(Src, "NPLKennzeichen",
+				each if [IsNonPerforming] then "NPL" else "Performing", type text)
+		in
+			WithNPLFlag
+	meta [PBI_ResultType="Table"]
+
+expression silver_AuMSnapshots = bronze_AuMSnapshots
+	meta [PBI_ResultType="Table"]
+
+expression silver_GeneralLedger = bronze_GeneralLedger
+	meta [PBI_ResultType="Table"]
+
+expression silver_RiskMetrics = bronze_RiskMetrics
+	meta [PBI_ResultType="Table"]

@@ -1,0 +1,40 @@
+table DimEmployee
+
+	column EmployeeKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EmployeeKey
+
+	column Mitarbeiter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+	column Rolle
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Role
+
+	column BranchKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: BranchKey
+
+	column Eintrittsdatum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: HireDate
+
+	partition DimEmployee = m
+		mode: import
+		source =
+				let
+					Silver = silver_Employees,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"EmployeeKey", Int64.Type}, {"EmployeeName", type text},
+						 {"Role", type text}, {"BranchKey", Int64.Type}, {"HireDate", type date}})
+				in
+					Typed

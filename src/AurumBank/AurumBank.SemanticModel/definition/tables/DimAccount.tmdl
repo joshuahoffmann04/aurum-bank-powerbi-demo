@@ -1,0 +1,44 @@
+table DimAccount
+
+	column AccountKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+	column Kontocode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AccountCode
+
+	column Kontobezeichnung
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AccountName
+
+	column Kontokategorie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AccountCategory
+
+	column Elternkonto
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AccountParent
+
+	column Ebene
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: AccountLevel
+
+	partition DimAccount = m
+		mode: import
+		source =
+				let
+					Silver = silver_GLAccounts,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"AccountKey", Int64.Type}, {"AccountCode", type text},
+						 {"AccountName", type text}, {"AccountCategory", type text},
+						 {"AccountParent", type text}, {"AccountLevel", Int64.Type}})
+				in
+					Typed

@@ -1,0 +1,68 @@
+table DimCustomer
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Kunde
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column SegmentKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+	column IndustryKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IndustryKey
+
+	column BranchKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: BranchKey
+
+	column Altersgruppe
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+	column Beitrittsdatum
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: JoinDate
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column AktivStatus
+		dataType: string
+		summarizeBy: none
+		sourceColumn: AktivStatus
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+					Silver = silver_Customers,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"CustomerKey", Int64.Type}, {"CustomerName", type text},
+						 {"SegmentKey", type text}, {"IndustryKey", Int64.Type},
+						 {"BranchKey", Int64.Type}, {"AgeBand", type text},
+						 {"JoinDate", type date}, {"Region", type text},
+						 {"IsActive", type logical}, {"AktivStatus", type text}}),
+					Kept = Table.SelectColumns(Typed,
+						{"CustomerKey","CustomerName","SegmentKey","IndustryKey","BranchKey",
+						 "AgeBand","JoinDate","Region","AktivStatus"})
+				in
+					Kept

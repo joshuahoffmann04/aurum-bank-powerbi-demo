@@ -1,0 +1,54 @@
+table DimBranch
+
+	column BranchKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: BranchKey
+
+	column Filiale
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BranchName
+
+	column Stadt
+		dataType: string
+		summarizeBy: none
+		sourceColumn: City
+		dataCategory: City
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+		dataCategory: StateOrProvince
+
+	column Latitude
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Latitude
+		dataCategory: Latitude
+
+	column Longitude
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Longitude
+		dataCategory: Longitude
+
+	column Eröffnet
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		sourceColumn: OpenedDate
+
+	partition DimBranch = m
+		mode: import
+		source =
+				let
+					Silver = silver_Branches,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"BranchKey", Int64.Type}, {"BranchName", type text}, {"City", type text},
+						 {"Region", type text}, {"Latitude", type number}, {"Longitude", type number},
+						 {"OpenedDate", type date}})
+				in
+					Typed

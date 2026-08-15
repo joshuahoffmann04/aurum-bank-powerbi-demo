@@ -1,0 +1,21 @@
+table DimSegment
+
+	column SegmentKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+	column Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SegmentName
+
+	partition DimSegment = m
+		mode: import
+		source =
+				let
+					Silver = silver_Segments,
+					Typed = Table.TransformColumnTypes(Silver, {{"SegmentKey", type text}, {"SegmentName", type text}})
+				in
+					Typed

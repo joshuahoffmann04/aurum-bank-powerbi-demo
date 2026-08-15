@@ -1,0 +1,87 @@
+table DimDate
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		summarizeBy: none
+		isKey
+		sourceColumn: Date
+
+	column Jahr
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quartal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: QuarterName
+
+	column Monat
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Month
+
+	column Monatsname
+		dataType: string
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Monat
+
+	column MonatKurz
+		dataType: string
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: Monat
+
+	column Tag
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: DayOfMonth
+
+	column Wochentag
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column WochentagKurz
+		dataType: string
+		summarizeBy: none
+		sourceColumn: DayNameShort
+		sortByColumn: Wochentag
+
+	column IstWochenende
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	column JahrMonat
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+					Source = List.Dates(#date(2019,1,1), Duration.Days(#date(2027,12,31) - #date(2019,1,1)) + 1, #duration(1,0,0,0)),
+					AsTable = Table.FromList(Source, Splitter.SplitByNothing(), {"Date"}),
+					TypedDate = Table.TransformColumnTypes(AsTable, {{"Date", type date}}),
+					AddYear = Table.AddColumn(TypedDate, "Year", each Date.Year([Date]), Int64.Type),
+					AddQuarter = Table.AddColumn(AddYear, "Quarter", each Date.QuarterOfYear([Date]), Int64.Type),
+					AddQuarterName = Table.AddColumn(AddQuarter, "QuarterName", each "Q" & Text.From([Quarter]), type text),
+					AddMonth = Table.AddColumn(AddQuarterName, "Month", each Date.Month([Date]), Int64.Type),
+					AddMonthName = Table.AddColumn(AddMonth, "MonthName", each Date.MonthName([Date], "de-DE"), type text),
+					AddMonthShort = Table.AddColumn(AddMonthName, "MonthShort", each Text.Start([MonthName], 3), type text),
+					AddDay = Table.AddColumn(AddMonthShort, "DayOfMonth", each Date.Day([Date]), Int64.Type),
+					AddDoW = Table.AddColumn(AddDay, "DayOfWeek", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+					AddDayName = Table.AddColumn(AddDoW, "DayNameShort", each Text.Start(Date.DayOfWeekName([Date], "de-DE"), 2), type text),
+					AddWeekend = Table.AddColumn(AddDayName, "IsWeekend", each [DayOfWeek] >= 6, type logical),
+					AddYearMonth = Table.AddColumn(AddWeekend, "YearMonth", each Date.ToText([Date], "yyyy-MM"), type text)
+				in
+					AddYearMonth
+
+	annotation PBI_ResultType = Table

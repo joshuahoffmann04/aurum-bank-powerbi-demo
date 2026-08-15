@@ -1,0 +1,40 @@
+table DimProduct
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column Produkt
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Produktkategorie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+	column Produktunterkategorie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductSubCategory
+
+	column SegmentKey
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+					Silver = silver_Products,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"ProductKey", Int64.Type}, {"ProductName", type text},
+						 {"ProductCategory", type text}, {"ProductSubCategory", type text},
+						 {"SegmentKey", type text}})
+				in
+					Typed

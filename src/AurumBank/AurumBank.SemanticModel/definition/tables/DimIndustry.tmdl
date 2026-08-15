@@ -1,0 +1,27 @@
+table DimIndustry
+
+	column IndustryKey
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: IndustryKey
+
+	column NACECode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: NACECode
+
+	column Branche
+		dataType: string
+		summarizeBy: none
+		sourceColumn: IndustryName
+
+	partition DimIndustry = m
+		mode: import
+		source =
+				let
+					Silver = silver_Industries,
+					Typed = Table.TransformColumnTypes(Silver,
+						{{"IndustryKey", Int64.Type}, {"NACECode", type text}, {"IndustryName", type text}})
+				in
+					Typed
