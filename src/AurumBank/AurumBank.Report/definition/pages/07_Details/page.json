@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "07_Details",
+  "displayName": "Details & Drill-Through",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440,
+  "pageBinding": {
+    "type": "Drillthrough"
+  }
+}

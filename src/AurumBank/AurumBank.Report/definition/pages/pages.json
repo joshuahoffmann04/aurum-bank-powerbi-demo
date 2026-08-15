@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesFolder/1.0.0/schema.json",
+  "pageOrder": [
+    "01_Overview",
+    "02_GuV",
+    "03_Retail",
+    "04_Corporate",
+    "05_Wealth",
+    "06_Risiko",
+    "07_Details"
+  ],
+  "activePageName": "01_Overview"
+}
