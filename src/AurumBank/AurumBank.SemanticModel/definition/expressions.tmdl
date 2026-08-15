@@ -1,0 +1,16 @@
+expression SourcePath = "..\..\..\..\data\AurumBank_RawData.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// Shared helper: loads a single sheet from the source workbook as a table with promoted headers.
+/// The path is resolved relative to the PBIP file (Power BI supports relative Excel paths in PBIP).
+expression fnLoadSheet =
+		let
+			LoadSheet = (sheetName as text) as table =>
+				let
+					Source = Excel.Workbook(File.Contents(SourcePath), null, true),
+					Sheet = Source{[Item=sheetName, Kind="Sheet"]}[Data],
+					Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true])
+				in
+					Promoted
+		in
+			LoadSheet
+	meta [IsParameterQuery=false]
