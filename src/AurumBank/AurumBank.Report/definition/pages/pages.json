@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
-    "01_Overview",
-    "02_GuV",
-    "03_Retail",
-    "04_Corporate",
-    "05_Wealth",
-    "06_Risiko",
-    "07_Details"
+    "db96b1a19564bac2f8ed",
+    "143e159201fe3769decb",
+    "b8251a14287b6c133a37",
+    "5a0d19a3bb9b2f8c577f",
+    "49bf0696c8d98977c20c",
+    "7f8b5bbd227c780f56f5",
+    "65f6c4eb1512c68f7007"
   ],
-  "activePageName": "01_Overview"
+  "activePageName": "db96b1a19564bac2f8ed"
 }

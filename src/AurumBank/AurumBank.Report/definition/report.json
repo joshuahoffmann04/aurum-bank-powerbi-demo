@@ -1,13 +1,41 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
   "themeCollection": {
     "customTheme": {
       "name": "AurumBank",
-      "type": "CustomTheme"
+      "reportVersionAtImport": {
+        "visual": "2.8.0",
+        "report": "3.2.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
     }
   },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "AurumBank",
+          "path": "AurumBank.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "AurumBank_Logo",
+          "path": "AurumBank_Logo.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
   "settings": {
-    "useNewFilterPaneExperience": true,
-    "allowChangeFilterTypes": true
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "allowInlineExploration": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
   }
 }

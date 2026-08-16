@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5a0d19a3bb9b2f8c577f",
+  "displayName": "Corporate Banking",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440
+}

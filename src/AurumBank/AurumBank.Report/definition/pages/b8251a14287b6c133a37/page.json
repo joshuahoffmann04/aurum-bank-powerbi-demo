@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b8251a14287b6c133a37",
+  "displayName": "Retail Banking",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1440
+}
