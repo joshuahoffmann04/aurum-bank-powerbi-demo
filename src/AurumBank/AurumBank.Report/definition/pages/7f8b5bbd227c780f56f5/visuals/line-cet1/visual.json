@@ -3,10 +3,10 @@
   "name": "line-cet1",
   "position": {
     "x": 260,
-    "y": 495,
+    "y": 490,
     "z": 500,
-    "height": 230,
-    "width": 570,
+    "height": 385,
+    "width": 571,
     "tabOrder": 500
   },
   "visual": {

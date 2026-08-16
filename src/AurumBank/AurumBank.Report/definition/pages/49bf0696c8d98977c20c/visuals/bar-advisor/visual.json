@@ -3,10 +3,10 @@
   "name": "bar-advisor",
   "position": {
     "x": 260,
-    "y": 570,
+    "y": 515,
     "z": 510,
-    "height": 210,
-    "width": 700,
+    "height": 285,
+    "width": 571,
     "tabOrder": 510
   },
   "visual": {

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "waterfall-inflow",
   "position": {
-    "x": 970,
-    "y": 570,
+    "x": 846,
+    "y": 515,
     "z": 511,
-    "height": 210,
-    "width": 450,
+    "height": 285,
+    "width": 571,
     "tabOrder": 511
   },
   "visual": {

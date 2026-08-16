@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "gauge-lcr",
   "position": {
-    "x": 650,
+    "x": 651,
     "y": 120,
     "z": 401,
-    "height": 260,
-    "width": 385,
+    "height": 250,
+    "width": 376,
     "tabOrder": 401
   },
   "visual": {

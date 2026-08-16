@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "donut-asset",
   "position": {
-    "x": 970,
-    "y": 245,
+    "x": 846,
+    "y": 240,
     "z": 501,
-    "height": 310,
-    "width": 450,
+    "height": 260,
+    "width": 571,
     "tabOrder": 501
   },
   "visual": {

@@ -3,10 +3,10 @@
   "name": "line-npl",
   "position": {
     "x": 260,
-    "y": 570,
+    "y": 515,
     "z": 510,
-    "height": 210,
-    "width": 570,
+    "height": 285,
+    "width": 571,
     "tabOrder": 510
   },
   "visual": {

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "line-cir",
   "position": {
-    "x": 975,
-    "y": 245,
-    "z": 510,
-    "height": 320,
-    "width": 445,
-    "tabOrder": 510
+    "x": 846,
+    "y": 240,
+    "z": 501,
+    "height": 260,
+    "width": 571,
+    "tabOrder": 501
   },
   "visual": {
     "visualType": "lineChart",

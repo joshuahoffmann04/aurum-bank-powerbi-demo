@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "line-liq",
   "position": {
-    "x": 840,
-    "y": 495,
+    "x": 846,
+    "y": 490,
     "z": 501,
-    "height": 230,
-    "width": 570,
+    "height": 385,
+    "width": 571,
     "tabOrder": 501
   },
   "visual": {

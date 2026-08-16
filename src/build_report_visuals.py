@@ -52,6 +52,21 @@ NAV_LABELS = [
     ("07_Details", "Details"),
 ]
 
+# ============= SHARED LAYOUT GRID (identical on every page) =============
+CONTENT_X = 260          # left edge of content area (after 240px sidebar + 20px gap)
+CONTENT_W = 1160         # width of content area
+GAP = 15                 # standard horizontal + vertical gap between visuals
+COL_W = (CONTENT_W - 3 * GAP) // 4   # =278: width of one column in a 4-column layout
+COL_W2 = COL_W * 2 + GAP             # =571: two-column-wide element
+COL_W3 = COL_W * 3 + GAP * 2         # =864: three-column-wide element
+# Row heights
+ROW1_Y = 120            # top of first content row (after header y=12-110)
+KPI_H = 105             # main-KPI row height
+SUB_H = 90              # sub-KPI row height
+CHART_H = 260           # standard chart height
+CHART_H_LG = 285        # large chart height (bottom rows)
+GAUGE_H = 250           # gauge height (Risiko page)
+
 
 def page_hash(name: str) -> str:
     return hashlib.sha1(name.encode()).hexdigest()[:20]
@@ -294,9 +309,22 @@ def card(name, x, y, w, h, z, measure, entity="_Measures", title=None, subtitle=
 
 
 def line_chart(name, x, y, w, h, z, cat_entity, cat_prop, y_measures, title_text,
-               alt_text=None, tab_order=3000, small=False):
-    """value_measures: list of (entity, measure_name)."""
+               alt_text=None, tab_order=3000, y_axis_units=None):
+    """y_measures: list of (entity, measure_name).
+    y_axis_units: force Y-axis display unit (1000000=Mio, 1000000000=Mrd). None=auto.
+    """
     y_projs = [_query_measure(e, m) for e, m in y_measures]
+    objects = {}
+    if y_axis_units is not None:
+        objects["valueAxis"] = [{
+            "properties": {
+                "labelDisplayUnits": lit_dbl(y_axis_units),
+                "labelPrecision": lit_dbl(0),
+            }
+        }]
+    if alt_text:
+        objects["general"] = [{"properties": {"altText": lit_str(alt_text)}}]
+
     v = {
         "$schema": VC_SCHEMA,
         "name": name,
@@ -315,14 +343,15 @@ def line_chart(name, x, y, w, h, z, cat_entity, cat_prop, y_measures, title_text
             }
         }
     }
-    if alt_text:
-        v["visual"]["objects"] = {"general": [{"properties": {"altText": lit_str(alt_text)}}]}
+    if objects:
+        v["visual"]["objects"] = objects
     return v
 
 
 def area_chart(name, x, y, w, h, z, cat_entity, cat_prop, y_measures, title_text,
-               alt_text=None, tab_order=3000):
-    v = line_chart(name, x, y, w, h, z, cat_entity, cat_prop, y_measures, title_text, alt_text, tab_order)
+               alt_text=None, tab_order=3000, y_axis_units=None):
+    v = line_chart(name, x, y, w, h, z, cat_entity, cat_prop, y_measures, title_text,
+                   alt_text, tab_order, y_axis_units)
     v["visual"]["visualType"] = "areaChart"
     return v
 
@@ -689,123 +718,119 @@ def build_overview(hashes):
 
 
 def build_guv(hashes):
+    """GuV — 4 KPIs / 2 charts / 1 wide chart + 3 mini KPIs."""
     v = []
     v.extend(build_sidebar("02_GuV", hashes))
     v.extend(build_page_header("GuV & Ertragslage",
                                 "Ergebnisrechnung und Kostenstruktur — kumuliert über den gewählten Zeitraum"))
 
-    # 4 KPI cards top
-    kpi_y = 120
-    kpi_w = 275
-    kpi_h = 110
+    # Row 1: 4 main KPIs
     kpis = [
-        ("Zinsüberschuss", "Zinsüberschuss", "Zinserträge abzüglich Zinsaufwendungen — Hauptertragsquelle einer Bank."),
-        ("Provisionen", "Provisionsüberschuss", "Provisionserträge abzüglich Provisionsaufwendungen."),
-        ("Verwaltung", "Verwaltungsaufwand", "Gesamter operativer Aufwand (Personal, Sach, IT)."),
-        ("Ergebnis", "Ergebnis vor Steuern", "Zinsüberschuss + Provisionsüberschuss − Verwaltungsaufwand − Risikovorsorge."),
+        ("Zinsüberschuss", "Zinserträge abzüglich Zinsaufwendungen — Hauptertragsquelle einer Bank."),
+        ("Provisionsüberschuss", "Provisionserträge abzüglich Provisionsaufwendungen."),
+        ("Verwaltungsaufwand", "Gesamter operativer Aufwand (Personal, Sach, IT)."),
+        ("Ergebnis vor Steuern", "Zinsüberschuss + Provisionsüberschuss − Verwaltungsaufwand − Risikovorsorge."),
     ]
-    for i, (short, measure, alt) in enumerate(kpis):
-        x = 260 + i * (kpi_w + 15)
-        v.append((f"kpi-{short.lower()}",
-                  card(f"kpi-{short.lower()}", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
-                       title=measure, tab_order=400 + i, alt_text=alt)))
+    for i, (m, alt) in enumerate(kpis):
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r1-{i}",
+                  card(f"kpi-r1-{i}", x, ROW1_Y, COL_W, KPI_H, 400 + i, m,
+                       title=m, tab_order=400 + i, alt_text=alt)))
 
-    # Middle: Waterfall + CIR trend
-    mid_y = kpi_y + kpi_h + 15
-    mid_h = 320
+    # Row 2: Waterfall (2 cols) + CIR line (2 cols)
+    row2_y = ROW1_Y + KPI_H + GAP
     v.append(("waterfall-gl",
-              waterfall("waterfall-gl", 260, mid_y, 700, mid_h, 500,
+              waterfall("waterfall-gl", CONTENT_X, row2_y, COL_W2, CHART_H, 500,
                         "DimAccount", "Kontobezeichnung", "_Measures", "Ergebnis vor Steuern",
                         "GuV-Wasserfall über die GL-Konten",
                         alt_text="Aufbau des Ergebnisses aus den einzelnen GL-Positionen. Grün = Ertragspositionen, Rot = Kostenpositionen, Gold = Summen.",
                         tab_order=500)))
     v.append(("line-cir",
-              line_chart("line-cir", 975, mid_y, 445, mid_h, 510,
+              line_chart("line-cir", CONTENT_X + COL_W2 + GAP, row2_y, COL_W2, CHART_H, 501,
                          "DimDate", "JahrMonat", [("_Measures", "Cost-Income-Ratio")],
                          "Cost-Income-Ratio Trend",
                          alt_text="Monatliche Entwicklung der Cost-Income-Ratio. Sinkende Werte zeigen Effizienzgewinne.",
-                         tab_order=510)))
+                         tab_order=501)))
 
-    # Bottom row
-    bot_y = mid_y + mid_h + 15
-    bot_h = 210
+    # Row 3: Column chart (3 cols) + 3 mini KPIs stacked (1 col)
+    row3_y = row2_y + CHART_H + GAP
     v.append(("col-year",
-              column_chart("col-year", 260, bot_y, 460, bot_h, 520,
+              column_chart("col-year", CONTENT_X, row3_y, COL_W3, CHART_H_LG, 510,
                            "DimDate", "Jahr", "_Measures", "Ergebnis vor Steuern",
                            "Ergebnis vor Steuern nach Jahr",
                            alt_text="Jahresvergleich des Ergebnisses vor Steuern. Zeigt Wachstumsdynamik.",
-                           tab_order=520)))
-    v.append(("card-ytd",
-              card("card-ytd", 730, bot_y, 230, bot_h, 521, "Ergebnis YTD",
-                   title="Ergebnis YTD (2025)", tab_order=521,
+                           tab_order=510)))
+    mini_x = CONTENT_X + COL_W3 + GAP
+    mini_h = (CHART_H_LG - GAP * 2) // 3
+    v.append(("mini-ytd",
+              card("mini-ytd", mini_x, row3_y, COL_W, mini_h, 520, "Ergebnis YTD",
+                   title="Ergebnis YTD (2025)", tab_order=520, value_font_size=22,
                    alt_text="Ergebnis vor Steuern kumuliert seit Jahresbeginn 2025.")))
-    v.append(("card-cir-now",
-              card("card-cir-now", 970, bot_y, 220, bot_h, 522, "Cost-Income-Ratio",
-                   title="CIR aktuell", tab_order=522,
-                   alt_text="Cost-Income-Ratio auf Basis der aktuellen Zeitraum-Filter.")))
-    v.append(("card-roe-now",
-              card("card-roe-now", 1200, bot_y, 220, bot_h, 523, "Return on Equity",
-                   title="Return on Equity", tab_order=523,
+    v.append(("mini-cir",
+              card("mini-cir", mini_x, row3_y + mini_h + GAP, COL_W, mini_h, 521,
+                   "Cost-Income-Ratio",
+                   title="CIR aktuell", tab_order=521, value_font_size=22,
+                   alt_text="Cost-Income-Ratio auf Basis des aktuellen Zeitraum-Filters.")))
+    v.append(("mini-roe",
+              card("mini-roe", mini_x, row3_y + 2 * (mini_h + GAP), COL_W, mini_h, 522,
+                   "Return on Equity",
+                   title="Return on Equity", tab_order=522, value_font_size=22,
                    alt_text="Rendite auf das durchschnittliche Eigenkapital.")))
     return v
 
 
 def build_retail(hashes):
+    """Retail Banking — 4 KPIs / 3 charts (bar + donut + bar) / 2 line charts."""
     v = []
     v.extend(build_sidebar("03_Retail", hashes))
     v.extend(build_page_header("Retail Banking",
                                 "Privatkundengeschäft — Bestand, Neukundenakquise und Kontoumsätze"))
 
-    # KPI row 4 cards
-    kpi_y = 120
-    kpi_w = 275
-    kpi_h = 100
+    # Row 1: 4 KPIs
     kpis = [
         ("Aktive Kunden", "Aktive Kunden", "Anzahl aktiver Privatkunden mit mindestens einem aktiven Produkt."),
         ("Neukunden LTM", "Neukunden LTM", "Neukunden in den letzten 12 Monaten bis 31.12.2025."),
-        ("Kredite Retail", "Kreditvolumen Retail", "Aktuelle Restschuld aller Retail-Kredite."),
+        ("Kredite Retail", "Kreditvolumen Retail aktuell", "Aktuelle Restschuld aller Retail-Kredite."),
         ("Digital-Anteil", "Digital-Anteil", "Anteil digitaler Kanäle (Online + App) an allen Transaktionen."),
     ]
     for i, (short, measure, alt) in enumerate(kpis):
-        x = 260 + i * (kpi_w + 15)
-        v.append((f"kpi-{i}",
-                  card(f"kpi-{i}-{short[:6].lower()}", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r1-{i}",
+                  card(f"kpi-r1-{i}", x, ROW1_Y, COL_W, KPI_H, 400 + i, measure,
                        title=short, tab_order=400 + i, alt_text=alt)))
 
-    # Middle: cohort matrix + product breakdown
-    mid_y = kpi_y + kpi_h + 15
-    mid_h = 310
+    # Row 2: 4-column split — bar-age (2 cols) + donut-product (1 col) + bar-region (1 col)
+    row2_y = ROW1_Y + KPI_H + GAP
     v.append(("bar-age",
-              bar_chart("bar-age", 260, mid_y, 470, mid_h, 500,
+              bar_chart("bar-age", CONTENT_X, row2_y, COL_W2, CHART_H, 500,
                         "DimCustomer", "Altersgruppe", "_Measures", "Aktive Kunden",
                         "Aktive Kunden nach Altersgruppe",
                         alt_text="Verteilung der Kundenbasis auf Altersgruppen — zeigt demografischen Mix.",
                         tab_order=500)))
     v.append(("donut-product",
-              donut("donut-product", 740, mid_y, 340, mid_h, 501,
+              donut("donut-product", CONTENT_X + COL_W2 + GAP, row2_y, COL_W, CHART_H, 501,
                     "DimProduct", "Produktkategorie",
                     "_Measures", "Transaktionsvolumen brutto",
                     "Volumen nach Produktkategorie",
                     alt_text="Aufteilung des Retail-Transaktionsvolumens auf Produktkategorien.",
                     tab_order=501)))
     v.append(("bar-region",
-              bar_chart("bar-region", 1090, mid_y, 330, mid_h, 502,
+              bar_chart("bar-region", CONTENT_X + COL_W2 + COL_W + 2 * GAP, row2_y, COL_W, CHART_H, 502,
                         "DimCustomer", "Region", "_Measures", "Kreditvolumen Retail aktuell",
-                        "Kreditvolumen (aktuell) nach Region",
+                        "Kredite nach Region",
                         alt_text="Geografische Verteilung des aktuellen Retail-Kreditvolumens zum Stichtag.",
                         tab_order=502)))
 
-    # Bottom row
-    bot_y = mid_y + mid_h + 15
-    bot_h = 210
+    # Row 3: 2 line charts (each 2 cols)
+    row3_y = row2_y + CHART_H + GAP
     v.append(("line-neukunden",
-              line_chart("line-neukunden", 260, bot_y, 700, bot_h, 510,
+              line_chart("line-neukunden", CONTENT_X, row3_y, COL_W2, CHART_H_LG, 510,
                          "DimDate", "JahrMonat", [("_Measures", "Neukunden je Monat")],
                          "Neukunden-Akquise pro Monat",
                          alt_text="Anzahl neuer Kunden, die pro Monat beigetreten sind. Zeigt Akquisitionsdynamik über die Zeit.",
                          tab_order=510)))
     v.append(("line-tx-count",
-              line_chart("line-tx-count", 970, bot_y, 450, bot_h, 511,
+              line_chart("line-tx-count", CONTENT_X + COL_W2 + GAP, row3_y, COL_W2, CHART_H_LG, 511,
                          "DimDate", "JahrMonat", [("_Measures", "Anzahl Transaktionen")],
                          "Anzahl Transaktionen im Zeitverlauf",
                          alt_text="Monatliche Anzahl aller Transaktionen — Indikator für Aktivitätsniveau.",
@@ -814,79 +839,76 @@ def build_retail(hashes):
 
 
 def build_corporate(hashes):
+    """Corporate Banking — 4 KPIs / 2 charts / 2 charts + 2 mini KPIs."""
     v = []
     v.extend(build_sidebar("04_Corporate", hashes))
     v.extend(build_page_header("Corporate Banking",
                                 "Firmenkundengeschäft, Kreditportfolio und Ausfallrisiko"))
 
-    # KPI row
-    kpi_y = 120
-    kpi_w = 275
-    kpi_h = 110
+    # Row 1: 4 KPIs
     kpis = [
-        ("Firmenkredit-Exposure", "Firmenkredit-Exposure", "Gesamte Restschuld aller Firmenkredite."),
-        ("NPL-Quote", "NPL-Quote", "Non-Performing Loans als Anteil am Gesamtportfolio — kritischer Risikoindikator."),
+        ("Firmenkredit-Exposure", "Firmenkredit-Exposure aktuell", "Aktuelle Restschuld aller Firmenkredite zum Stichtag."),
+        ("NPL-Quote", "NPL-Quote aktuell", "Non-Performing Loans als Anteil am aktuellen Portfolio — kritischer Risikoindikator."),
         ("Anzahl Kredite", "Anzahl Kredite", "Anzahl aktiver Kreditverträge im Bestand."),
         ("Ø Kreditsumme", "Ø Kreditsumme", "Durchschnittliche Restschuld pro Kredit."),
     ]
     for i, (short, measure, alt) in enumerate(kpis):
-        x = 260 + i * (kpi_w + 15)
-        v.append((f"kpi-{i}",
-                  card(f"kpi-{i}-corp", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r1-{i}",
+                  card(f"kpi-r1-{i}", x, ROW1_Y, COL_W, KPI_H, 400 + i, measure,
                        title=short, tab_order=400 + i, alt_text=alt)))
 
-    # Middle: industry bar + rating bar (both use latest snapshot so values are correct)
-    mid_y = kpi_y + kpi_h + 15
-    mid_h = 310
+    # Row 2: bar-industry (2 cols) + bar-rating (2 cols)
+    row2_y = ROW1_Y + KPI_H + GAP
     v.append(("bar-industry",
-              bar_chart("bar-industry", 260, mid_y, 580, mid_h, 500,
+              bar_chart("bar-industry", CONTENT_X, row2_y, COL_W2, CHART_H, 500,
                         "DimIndustry", "Branche", "_Measures", "Firmenkredit-Exposure aktuell",
                         "Aktuelles Exposure nach Branche",
                         alt_text="Kreditexposure der Bank pro Branche zum Stichtag. Sortiert nach Höhe.",
                         tab_order=500)))
     v.append(("bar-rating",
-              bar_chart("bar-rating", 850, mid_y, 570, mid_h, 501,
+              bar_chart("bar-rating", CONTENT_X + COL_W2 + GAP, row2_y, COL_W2, CHART_H, 501,
                         "FactLoanPortfolio", "Rating", "_Measures", "Firmenkredit-Exposure aktuell",
                         "Aktuelles Exposure nach Rating-Klasse",
                         alt_text="Verteilung des Kreditexposures auf Rating-Klassen von AAA bis CCC (aktueller Stand).",
                         tab_order=501)))
 
-    # Bottom: NPL trend + exposure trend + KPI stack
-    bot_y = mid_y + mid_h + 15
-    bot_h = 210
+    # Row 3: line-npl (2 cols) + line-exposure (1 col) + 2 mini KPIs stacked (1 col)
+    row3_y = row2_y + CHART_H + GAP
     v.append(("line-npl",
-              line_chart("line-npl", 260, bot_y, 570, bot_h, 510,
+              line_chart("line-npl", CONTENT_X, row3_y, COL_W2, CHART_H_LG, 510,
                          "DimDate", "JahrMonat", [("_Measures", "NPL-Quote")],
                          "NPL-Quote Entwicklung",
                          alt_text="Monatliche Entwicklung der Non-Performing-Loan-Quote. Anstieg 2023/Q3 sichtbar (Kreditstress-Peak).",
                          tab_order=510)))
-    v.append(("line-exposure",
-              area_chart("line-exposure", 840, bot_y, 350, bot_h, 511,
+    v.append(("area-exposure",
+              area_chart("area-exposure", CONTENT_X + COL_W2 + GAP, row3_y, COL_W, CHART_H_LG, 511,
                          "DimDate", "JahrMonat", [("_Measures", "Firmenkredit-Exposure")],
                          "Exposure Entwicklung",
                          alt_text="Entwicklung des gesamten Firmenkreditexposures über die Zeit.",
                          tab_order=511)))
-    v.append(("card-npl-exp",
-              card("card-npl-exp", 1200, bot_y, 220, 100, 512, "NPL-Exposure",
-                   title="NPL-Exposure absolut", tab_order=512,
+    mini_x = CONTENT_X + COL_W2 + COL_W + 2 * GAP
+    mini_h = (CHART_H_LG - GAP) // 2
+    v.append(("mini-npl-exp",
+              card("mini-npl-exp", mini_x, row3_y, COL_W, mini_h, 512, "NPL-Exposure",
+                   title="NPL-Exposure absolut", tab_order=512, value_font_size=22,
                    alt_text="Absolute Restschuld aller notleidenden Kredite.")))
-    v.append(("card-corp-cust",
-              card("card-corp-cust", 1200, bot_y + 110, 220, 100, 513, "Corporate-Kunden",
-                   title="Corporate-Kunden", tab_order=513,
+    v.append(("mini-corp-cust",
+              card("mini-corp-cust", mini_x, row3_y + mini_h + GAP, COL_W, mini_h, 513,
+                   "Corporate-Kunden",
+                   title="Corporate-Kunden", tab_order=513, value_font_size=22,
                    alt_text="Anzahl aktiver Firmenkunden.")))
     return v
 
 
 def build_wealth(hashes):
+    """Wealth Management — 4 KPIs / 2 charts / 2 charts."""
     v = []
     v.extend(build_sidebar("05_Wealth", hashes))
     v.extend(build_page_header("Wealth Management",
                                 "Vermögensverwaltung, Assets under Management und Berater-Performance"))
 
-    # KPI row
-    kpi_y = 120
-    kpi_w = 275
-    kpi_h = 110
+    # Row 1: 4 KPIs
     kpis = [
         ("AuM", "AuM", "Assets under Management — aktueller Gesamtbestand zum letzten Snapshot."),
         ("Wealth-Kunden", "Wealth-Kunden", "Anzahl der Depotkunden mit aktivem Wealth-Mandat."),
@@ -894,38 +916,36 @@ def build_wealth(hashes):
         ("YTD-Zufluss", "AuM YTD-Zufluss", "Netto-Zuflüsse in Wealth-Mandate seit Jahresbeginn."),
     ]
     for i, (short, measure, alt) in enumerate(kpis):
-        x = 260 + i * (kpi_w + 15)
-        v.append((f"kpi-{i}",
-                  card(f"kpi-{i}-wea", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r1-{i}",
+                  card(f"kpi-r1-{i}", x, ROW1_Y, COL_W, KPI_H, 400 + i, measure,
                        title=short, tab_order=400 + i, alt_text=alt)))
 
-    # Middle: AuM trend + asset allocation (trends use "je Monat", donut uses "je Monat" filtered latest)
-    mid_y = kpi_y + kpi_h + 15
-    mid_h = 310
+    # Row 2: area-aum (2 cols) + donut-asset (2 cols)
+    row2_y = ROW1_Y + KPI_H + GAP
     v.append(("area-aum",
-              area_chart("area-aum", 260, mid_y, 700, mid_h, 500,
+              area_chart("area-aum", CONTENT_X, row2_y, COL_W2, CHART_H, 500,
                          "DimDate", "JahrMonat", [("_Measures", "AuM je Monat")],
                          "AuM-Entwicklung",
                          alt_text="Monatliche AuM-Entwicklung. Zeigt Markt-Drawdown 2022 und Recovery 2024/2025.",
                          tab_order=500)))
     v.append(("donut-asset",
-              donut("donut-asset", 970, mid_y, 450, mid_h, 501,
+              donut("donut-asset", CONTENT_X + COL_W2 + GAP, row2_y, COL_W2, CHART_H, 501,
                     "FactAuM", "Anlageklasse", "_Measures", "AuM je Monat",
                     "AuM nach Anlageklasse",
                     alt_text="Verteilung der Assets auf Anlageklassen (Aktien, Anleihen, Fonds, Cash, Alternativ).",
                     tab_order=501)))
 
-    # Bottom: advisor ranking + quarterly waterfall
-    bot_y = mid_y + mid_h + 15
-    bot_h = 210
+    # Row 3: bar-advisor (2 cols) + waterfall-inflow (2 cols)
+    row3_y = row2_y + CHART_H + GAP
     v.append(("bar-advisor",
-              bar_chart("bar-advisor", 260, bot_y, 700, bot_h, 510,
+              bar_chart("bar-advisor", CONTENT_X, row3_y, COL_W2, CHART_H_LG, 510,
                         "DimEmployee", "Mitarbeiter", "_Measures", "AuM je Monat",
                         "Top-Berater nach verwaltetem AuM",
                         alt_text="Ranking der Vermögensberater nach verwaltetem AuM. Absteigend sortiert.",
                         tab_order=510)))
     v.append(("waterfall-inflow",
-              waterfall("waterfall-inflow", 970, bot_y, 450, bot_h, 511,
+              waterfall("waterfall-inflow", CONTENT_X + COL_W2 + GAP, row3_y, COL_W2, CHART_H_LG, 511,
                         "DimDate", "Quartal", "_Measures", "Netto-Zufluss AuM",
                         "Netto-Zuflüsse nach Quartal",
                         alt_text="Wasserfall der quartalsweisen Netto-Zuflüsse. Grüne Balken = Zuflüsse, Rote = Abflüsse.",
@@ -934,53 +954,51 @@ def build_wealth(hashes):
 
 
 def build_risiko(hashes):
+    """Risiko & Regulatorik — 3 gauges (each spanning ~1.33 cols) / 4 KPIs / 2 trend lines."""
     v = []
     v.extend(build_sidebar("06_Risiko", hashes))
     v.extend(build_page_header("Risiko & Regulatorik",
                                 "Basel-III-Kennzahlen und aufsichtsrechtliche Risikomessung"))
 
-    # 3 Gauges top
-    gauge_y = 120
-    gauge_w = 385
-    gauge_h = 260
+    # Row 1: 3 gauges — split content area into 3 equal parts
+    # gauge_w = (1160 - 2*15) / 3 = 376.67 → use 377
+    gauge_w = (CONTENT_W - 2 * GAP) // 3
     for i, (name, measure, alt) in enumerate([
         ("cet1", "CET1-Quote", "Common Equity Tier 1 Quote — Kernkapital gegen risikogewichtete Aktiva. Reg. Floor 10,5 %."),
         ("lcr", "LCR", "Liquidity Coverage Ratio — hochliquide Aktiva für 30-Tage-Stress. Reg. Floor 100 %."),
         ("nsfr", "NSFR", "Net Stable Funding Ratio — stabile Refinanzierung. Reg. Floor 100 %."),
     ]):
-        x = 260 + i * (gauge_w + 5)
+        x = CONTENT_X + i * (gauge_w + GAP)
         v.append((f"gauge-{name}",
-                  gauge(f"gauge-{name}", x, gauge_y, gauge_w, gauge_h, 400 + i,
+                  gauge(f"gauge-{name}", x, ROW1_Y, gauge_w, GAUGE_H, 400 + i,
                         "_Measures", measure, measure,
                         alt_text=alt, tab_order=400 + i)))
 
-    # Middle KPI band
-    mid_y = gauge_y + gauge_h + 10
-    mid_h = 90
+    # Row 2: 4 KPIs (same grid as other pages)
+    row2_y = ROW1_Y + GAUGE_H + GAP
     mid_kpis = [
         ("RWA", "RWA", "Risk Weighted Assets — Bemessungsgröße für Eigenkapitalanforderung."),
         ("RWA-Dichte", "RWA-Dichte", "RWA / Bilanzsumme — Kompaktheit des Risikos."),
         ("CET1 Puffer", "CET1 Puffer", "Puffer der CET1-Quote über dem regulatorischen Floor von 10,5 %."),
         ("Eigenkapital", "Eigenkapital", "Buchmäßiges Eigenkapital der Bank."),
     ]
-    mid_w = 275
     for i, (short, measure, alt) in enumerate(mid_kpis):
-        x = 260 + i * (mid_w + 15)
-        v.append((f"mid-{i}",
-                  card(f"mid-{i}-risk", x, mid_y, mid_w, mid_h, 410 + i, measure,
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r2-{i}",
+                  card(f"kpi-r2-{i}", x, row2_y, COL_W, SUB_H, 410 + i, measure,
                        title=short, tab_order=410 + i, alt_text=alt)))
 
-    # Bottom trends
-    bot_y = mid_y + mid_h + 15
-    bot_h = 230
+    # Row 3: 2 trend lines (2 cols each)
+    row3_y = row2_y + SUB_H + GAP
+    row3_h = 900 - row3_y - 25  # fill remaining space
     v.append(("line-cet1",
-              line_chart("line-cet1", 260, bot_y, 570, bot_h, 500,
+              line_chart("line-cet1", CONTENT_X, row3_y, COL_W2, row3_h, 500,
                          "DimDate", "JahrMonat", [("_Measures", "CET1-Quote")],
                          "CET1-Quote Entwicklung",
                          alt_text="Monatliche CET1-Quote. Vergleich zur regulatorischen Mindestanforderung.",
                          tab_order=500)))
     v.append(("line-liq",
-              line_chart("line-liq", 840, bot_y, 570, bot_h, 501,
+              line_chart("line-liq", CONTENT_X + COL_W2 + GAP, row3_y, COL_W2, row3_h, 501,
                          "DimDate", "JahrMonat",
                          [("_Measures", "LCR"), ("_Measures", "NSFR")],
                          "LCR & NSFR Entwicklung",
@@ -990,52 +1008,43 @@ def build_risiko(hashes):
 
 
 def build_details(hashes):
+    """Details & Drill-Through — 4 KPIs / 4 slicers / one big transaction table."""
     v = []
     v.extend(build_sidebar("07_Details", hashes))
     v.extend(build_page_header("Details & Drill-Through",
                                 "Einzelvorgänge — Filterung nach Segment, Jahr, Kanal, Produkt"))
 
-    # KPI row
-    kpi_y = 120
-    kpi_w = 275
-    kpi_h = 100
-    v.append(("card-vol-brutto",
-              card("card-vol-brutto", 260, kpi_y, kpi_w, kpi_h, 400, "Transaktionsvolumen brutto",
-                   title="Volumen (brutto)", tab_order=400,
-                   alt_text="Summe der Beträge (absolut) der aktuell gefilterten Transaktionen.")))
-    v.append(("card-count",
-              card("card-count", 260 + kpi_w + 15, kpi_y, kpi_w, kpi_h, 401, "Anzahl Transaktionen",
-                   title="Anzahl", tab_order=401,
-                   alt_text="Anzahl der aktuell gefilterten Transaktionen.")))
-    v.append(("card-avg",
-              card("card-avg", 260 + 2*(kpi_w + 15), kpi_y, kpi_w, kpi_h, 402, "Ø Transaktion",
-                   title="Ø Transaktion", tab_order=402,
-                   alt_text="Durchschnittlicher Betrag pro Transaktion in der aktuellen Selektion.")))
-    v.append(("card-digital-d",
-              card("card-digital-d", 260 + 3*(kpi_w + 15), kpi_y, kpi_w, kpi_h, 403, "Digital-Anteil",
-                   title="Digital-Anteil", tab_order=403,
-                   alt_text="Anteil digitaler Kanäle in der aktuellen Selektion.")))
+    # Row 1: 4 KPIs
+    kpis = [
+        ("Volumen (brutto)", "Transaktionsvolumen brutto", "Summe der Beträge (absolut) der aktuell gefilterten Transaktionen."),
+        ("Anzahl", "Anzahl Transaktionen", "Anzahl der aktuell gefilterten Transaktionen."),
+        ("Ø Transaktion", "Ø Transaktion", "Durchschnittlicher Betrag pro Transaktion in der aktuellen Selektion."),
+        ("Digital-Anteil", "Digital-Anteil", "Anteil digitaler Kanäle in der aktuellen Selektion."),
+    ]
+    for i, (short, measure, alt) in enumerate(kpis):
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r1-{i}",
+                  card(f"kpi-r1-{i}", x, ROW1_Y, COL_W, KPI_H, 400 + i, measure,
+                       title=short, tab_order=400 + i, alt_text=alt)))
 
-    # Slicers with visible titles (taller so dropdowns don't clip)
-    sl_y = kpi_y + kpi_h + 15
-    sl_h = 65
+    # Row 2: 4 slicers (same 4-column grid)
+    row2_y = ROW1_Y + KPI_H + GAP
+    row2_h = 65
     slicers = [
         ("segment", "DimSegment", "Segment", "Segment filtern"),
         ("year", "DimDate", "Jahr", "Jahr filtern"),
         ("channel", "FactTransactions", "Kanal", "Kanal filtern"),
         ("product", "DimProduct", "Produktkategorie", "Produkt filtern"),
     ]
-    sl_w = (kpi_w + 15) * 4 - 15
-    sl_each = sl_w // 4
     for i, (name, entity, prop, title) in enumerate(slicers):
-        x = 260 + i * (sl_each + 3)
+        x = CONTENT_X + i * (COL_W + GAP)
         v.append((f"slicer-{name}",
-                  slicer_col(f"slicer-{name}", x, sl_y, sl_each, sl_h, 500 + i,
+                  slicer_col(f"slicer-{name}", x, row2_y, COL_W, row2_h, 500 + i,
                              entity, prop, title_text=title, tab_order=500 + i)))
 
-    # Table
-    table_y = sl_y + sl_h + 15
-    table_h = 900 - table_y - 20
+    # Row 3: full-width table
+    row3_y = row2_y + row2_h + GAP
+    row3_h = 900 - row3_y - 25
     cols = [
         ("FactTransactions", "Datum", False),
         ("DimCustomer", "Kunde", False),
@@ -1047,7 +1056,7 @@ def build_details(hashes):
         ("FactTransactions", "Betrag", False),
     ]
     v.append(("table-transactions",
-              table_visual("table-transactions", 260, table_y, 1160, table_h, 600,
+              table_visual("table-transactions", CONTENT_X, row3_y, CONTENT_W, row3_h, 600,
                            cols, "Transaktionsdetails (Live, gefiltert)",
                            alt_text="Detailtabelle aller Transaktionen — reagiert auf alle Slicer oben und auf Drillthrough-Kontext von anderen Seiten.",
                            tab_order=600)))

@@ -3,10 +3,10 @@
   "name": "area-aum",
   "position": {
     "x": 260,
-    "y": 245,
+    "y": 240,
     "z": 500,
-    "height": 310,
-    "width": 700,
+    "height": 260,
+    "width": 571,
     "tabOrder": 500
   },
   "visual": {

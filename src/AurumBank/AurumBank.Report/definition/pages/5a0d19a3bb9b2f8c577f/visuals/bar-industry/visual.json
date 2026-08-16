@@ -3,10 +3,10 @@
   "name": "bar-industry",
   "position": {
     "x": 260,
-    "y": 245,
+    "y": 240,
     "z": 500,
-    "height": 310,
-    "width": 580,
+    "height": 260,
+    "width": 571,
     "tabOrder": 500
   },
   "visual": {

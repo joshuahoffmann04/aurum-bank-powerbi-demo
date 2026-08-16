@@ -3,11 +3,11 @@
   "name": "col-year",
   "position": {
     "x": 260,
-    "y": 580,
-    "z": 520,
-    "height": 210,
-    "width": 460,
-    "tabOrder": 520
+    "y": 515,
+    "z": 510,
+    "height": 285,
+    "width": 864,
+    "tabOrder": 510
   },
   "visual": {
     "visualType": "columnChart",

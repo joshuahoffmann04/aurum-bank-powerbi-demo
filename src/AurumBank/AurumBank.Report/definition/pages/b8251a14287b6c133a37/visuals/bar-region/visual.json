@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "bar-region",
   "position": {
-    "x": 1090,
-    "y": 235,
+    "x": 1139,
+    "y": 240,
     "z": 502,
-    "height": 310,
-    "width": 330,
+    "height": 260,
+    "width": 278,
     "tabOrder": 502
   },
   "visual": {
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kreditvolumen (aktuell) nach Region'"
+                  "Value": "'Kredite nach Region'"
                 }
               }
             },
