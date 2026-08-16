@@ -1,4 +1,4 @@
-expression SourcePath = "..\..\..\..\data\AurumBank_RawData.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression SourcePath = "C:\Users\joshu\OneDrive\Projekte\PowerBI-Demo\data\AurumBank_RawData.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 expression fnLoadSheet =
 		let
