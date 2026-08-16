@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Filter zurücksetzen",
+  "name": "reset_filters",
+  "options": {
+    "suppressData": false,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "filters": []
+  }
+}
