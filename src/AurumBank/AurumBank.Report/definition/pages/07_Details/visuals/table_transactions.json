@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "table_transactions",
+  "position": {
+    "x": 260,
+    "y": 290,
+    "z": 400,
+    "height": 580,
+    "width": 1156
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTransaction"
+                    }
+                  },
+                  "Property": "Datum"
+                }
+              }
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "Kunde"
+                }
+              }
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduct"
+                    }
+                  },
+                  "Property": "Produkt"
+                }
+              }
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimBranch"
+                    }
+                  },
+                  "Property": "Filiale"
+                }
+              }
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactTransaction"
+                    }
+                  },
+                  "Property": "Kanal"
+                }
+              }
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Transaktionsvolumen"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Transaktionsdetails'"
+                }
+              }
+            },
+            "fontSize": 12
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "outlineColor": {
+              "solid": {
+                "color": "#E8DCC4"
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "fontBold": true,
+            "backgroundColor": {
+              "solid": {
+                "color": "#1C1F26"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#C9A961"
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "backgroundColor": {
+              "solid": {
+                "color": "#FAF7F2"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#1C1F26"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
