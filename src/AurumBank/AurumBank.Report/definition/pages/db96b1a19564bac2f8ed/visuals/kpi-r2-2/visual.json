@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "kpi-cet1",
+  "name": "kpi-r2-2",
   "position": {
-    "x": 836,
-    "y": 120,
-    "z": 403,
-    "height": 100,
-    "width": 180,
-    "tabOrder": 403
+    "x": 846,
+    "y": 240,
+    "z": 412,
+    "height": 90,
+    "width": 278,
+    "tabOrder": 412
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CET1-Quote"
+                  "Property": "Aktive Kunden"
                 }
               },
-              "queryRef": "_Measures.CET1-Quote",
-              "nativeQueryRef": "CET1-Quote",
+              "queryRef": "_Measures.Aktive Kunden",
+              "nativeQueryRef": "Aktive Kunden",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kernkapitalquote gemäß Basel III. Regulatorischer Floor: 10,5 %.'"
+                  "Value": "'Anzahl derzeit aktiver Kundenbeziehungen.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CET1-Quote'"
+                  "Value": "'Aktive Kunden'"
                 }
               }
             },

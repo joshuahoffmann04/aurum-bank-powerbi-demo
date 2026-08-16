@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "kpi-roe",
+  "name": "kpi-r2-3",
   "position": {
-    "x": 452,
-    "y": 120,
-    "z": 401,
-    "height": 100,
-    "width": 180,
-    "tabOrder": 401
+    "x": 1139,
+    "y": 240,
+    "z": 413,
+    "height": 90,
+    "width": 278,
+    "tabOrder": 413
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Return on Equity"
+                  "Property": "Ø Transaktion"
                 }
               },
-              "queryRef": "_Measures.Return on Equity",
-              "nativeQueryRef": "Return on Equity",
+              "queryRef": "_Measures.Ø Transaktion",
+              "nativeQueryRef": "Ø Transaktion",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rendite auf das eingesetzte Eigenkapital.'"
+                  "Value": "'Durchschnittlicher Betrag einer Einzeltransaktion.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return on Equity'"
+                  "Value": "'Ø Transaktion'"
                 }
               }
             },

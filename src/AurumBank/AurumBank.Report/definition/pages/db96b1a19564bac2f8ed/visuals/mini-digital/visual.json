@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "sub-0-aktivekund",
+  "name": "mini-digital",
   "position": {
-    "x": 260,
-    "y": 230,
-    "z": 420,
-    "height": 80,
-    "width": 373,
-    "tabOrder": 420
+    "x": 1139,
+    "y": 806,
+    "z": 522,
+    "height": 78,
+    "width": 278,
+    "tabOrder": 522
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Aktive Kunden"
+                  "Property": "Digital-Anteil"
                 }
               },
-              "queryRef": "_Measures.Aktive Kunden",
-              "nativeQueryRef": "Aktive Kunden",
+              "queryRef": "_Measures.Digital-Anteil",
+              "nativeQueryRef": "Digital-Anteil",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anzahl derzeit aktiver Kundenbeziehungen.'"
+                  "Value": "'Anteil der Transaktionen über die digitalen Kanäle Online und App.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aktive Kunden'"
+                  "Value": "'Digital-Anteil'"
                 }
               }
             },

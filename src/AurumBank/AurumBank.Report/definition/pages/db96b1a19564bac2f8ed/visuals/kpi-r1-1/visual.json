@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "kpi-aum",
+  "name": "kpi-r1-1",
   "position": {
-    "x": 1028,
+    "x": 553,
     "y": 120,
-    "z": 404,
-    "height": 100,
-    "width": 180,
-    "tabOrder": 404
+    "z": 401,
+    "height": 105,
+    "width": 278,
+    "tabOrder": 401
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "AuM"
+                  "Property": "Return on Equity"
                 }
               },
-              "queryRef": "_Measures.AuM",
-              "nativeQueryRef": "AuM",
+              "queryRef": "_Measures.Return on Equity",
+              "nativeQueryRef": "Return on Equity",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Assets under Management — aktuellster Wealth-Bestand.'"
+                  "Value": "'Rendite auf das eingesetzte Eigenkapital.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'AuM'"
+                  "Value": "'Return on Equity'"
                 }
               }
             },

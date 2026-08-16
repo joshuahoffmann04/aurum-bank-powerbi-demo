@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "donut-segments",
   "position": {
-    "x": 990,
-    "y": 315,
-    "z": 510,
-    "height": 280,
-    "width": 430,
-    "tabOrder": 510
+    "x": 846,
+    "y": 345,
+    "z": 501,
+    "height": 260,
+    "width": 571,
+    "tabOrder": 501
   },
   "visual": {
     "visualType": "donutChart",

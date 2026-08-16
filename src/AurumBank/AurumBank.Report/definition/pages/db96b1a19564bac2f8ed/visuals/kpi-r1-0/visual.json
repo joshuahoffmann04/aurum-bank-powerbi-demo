@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "sub-1-aktivefili",
+  "name": "kpi-r1-0",
   "position": {
-    "x": 643,
-    "y": 230,
-    "z": 421,
-    "height": 80,
-    "width": 373,
-    "tabOrder": 421
+    "x": 260,
+    "y": 120,
+    "z": 400,
+    "height": 105,
+    "width": 278,
+    "tabOrder": 400
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Aktive Filialen"
+                  "Property": "Bilanzsumme"
                 }
               },
-              "queryRef": "_Measures.Aktive Filialen",
-              "nativeQueryRef": "Aktive Filialen",
+              "queryRef": "_Measures.Bilanzsumme",
+              "nativeQueryRef": "Bilanzsumme",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anzahl der operativen Filialen im Netzwerk.'"
+                  "Value": "'Gesamtvolumen aller Aktiva zum Stichtag 31.12.2025.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aktive Filialen'"
+                  "Value": "'Bilanzsumme'"
                 }
               }
             },

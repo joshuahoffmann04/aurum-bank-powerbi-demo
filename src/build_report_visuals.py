@@ -245,12 +245,17 @@ def _query_column(entity, prop):
 
 def card(name, x, y, w, h, z, measure, entity="_Measures", title=None, subtitle=None,
          display_units=0, precision=1, tab_order=2000, title_bg=None,
-         title_color=None, alt_text=None):
+         title_color=None, alt_text=None, value_font_size=28):
     """KPI card with optional subtitle band and description.
 
     Default precision=1 for consistent formatting (0 or 1 decimal, never 3).
+    Default value_font_size=28pt so long values like '47,2 Mrd €' fit in a 275px card.
     """
-    labels_props = {"labelDisplayUnits": lit_dbl(display_units)}
+    labels_props = {
+        "labelDisplayUnits": lit_dbl(display_units),
+        "fontSize": lit_dbl(value_font_size),
+        "color": solid_color(PALETTE["primary"]),
+    }
     if precision is not None:
         labels_props["labelPrecision"] = lit_dbl(precision)
 
@@ -589,91 +594,97 @@ def build_page_header(page_title, subtitle):
 # ============= PAGES: each returns list of (name, visual) =============
 
 def build_overview(hashes):
+    """Executive Overview — 4-column grid layout, consistent 15px gaps."""
     v = []
     v.extend(build_sidebar("01_Overview", hashes))
     v.extend(build_page_header("Executive Overview",
                                 "Aurum Private & Commercial Bank · Konsolidierte Kennzahlen zum 31.12.2025"))
 
-    # KPI row — 6 cards, y=100, w=180, h=100, gap 10
-    kpi_x = 260
-    kpi_y = 120
-    kpi_w = 180
-    kpi_h = 100
-    kpi_gap = 12
-    kpis = [
-        ("Bilanzsumme", "Bilanzsumme", "Gesamtvolumen aller Aktiva zum Stichtag."),
-        ("RoE", "Return on Equity", "Rendite auf das eingesetzte Eigenkapital."),
-        ("CIR", "Cost-Income-Ratio", "Verwaltungsaufwand geteilt durch Erträge — niedriger ist besser."),
-        ("CET1", "CET1-Quote", "Kernkapitalquote gemäß Basel III. Regulatorischer Floor: 10,5 %."),
-        ("AuM", "AuM", "Assets under Management — aktuellster Wealth-Bestand."),
-        ("Kredite", "Kreditvolumen aktuell", "Aktuelle Restschuld über das gesamte Kreditportfolio."),
+    # Layout constants — 4 columns fit 1160px content area with 15px gaps
+    CONTENT_X = 260
+    CONTENT_W = 1160
+    GAP = 15
+    COL_W = (CONTENT_W - 3 * GAP) // 4  # 278px per column
+
+    # Row 1: Main KPIs — 4 cards at y=120, h=105
+    row1_y = 120
+    row1_h = 105
+    kpis_row1 = [
+        ("Bilanzsumme", "Bilanzsumme", "Gesamtvolumen aller Aktiva zum Stichtag 31.12.2025."),
+        ("Return on Equity", "Return on Equity", "Rendite auf das eingesetzte Eigenkapital."),
+        ("Cost-Income-Ratio", "Cost-Income-Ratio", "Verwaltungsaufwand geteilt durch Erträge — niedriger ist besser."),
+        ("CET1-Quote", "CET1-Quote", "Kernkapitalquote gemäß Basel III. Regulatorischer Floor: 10,5 %."),
     ]
-    for i, (short, measure, alt) in enumerate(kpis):
-        x = kpi_x + i * (kpi_w + kpi_gap)
-        v.append((f"kpi-{short.lower()}",
-                  card(f"kpi-{short.lower()}", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
+    for i, (short, measure, alt) in enumerate(kpis_row1):
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r1-{i}",
+                  card(f"kpi-r1-{i}", x, row1_y, COL_W, row1_h, 400 + i, measure,
                        title=measure, tab_order=400 + i, alt_text=alt)))
 
-    # Sub-KPI row — 3 cards (same dark title bar as main KPIs for consistency)
-    sub_y = kpi_y + kpi_h + 10
-    sub_cards = [
+    # Row 2: Secondary KPIs — 4 cards
+    row2_y = row1_y + row1_h + GAP
+    row2_h = 90
+    kpis_row2 = [
+        ("AuM", "AuM", "Assets under Management — aktueller Wealth-Bestand zum Stichtag."),
+        ("Kreditvolumen", "Kreditvolumen aktuell", "Aktuelle Restschuld über das gesamte Kreditportfolio."),
         ("Aktive Kunden", "Aktive Kunden", "Anzahl derzeit aktiver Kundenbeziehungen."),
-        ("Aktive Filialen", "Aktive Filialen", "Anzahl der operativen Filialen im Netzwerk."),
         ("Ø Transaktion", "Ø Transaktion", "Durchschnittlicher Betrag einer Einzeltransaktion."),
     ]
-    sub_w = (kpi_w * 6 + kpi_gap * 5 - 20) // 3
-    for i, (short, measure, alt) in enumerate(sub_cards):
-        x = kpi_x + i * (sub_w + 10)
-        v.append((f"sub-{short.lower().replace(' ', '-').replace('ø', 'avg')}",
-                  card(f"sub-{i}-{measure.lower().replace(' ', '')[:10]}", x, sub_y, sub_w, 80, 420 + i,
-                       measure, title=measure, tab_order=420 + i, alt_text=alt)))
+    for i, (short, measure, alt) in enumerate(kpis_row2):
+        x = CONTENT_X + i * (COL_W + GAP)
+        v.append((f"kpi-r2-{i}",
+                  card(f"kpi-r2-{i}", x, row2_y, COL_W, row2_h, 410 + i, measure,
+                       title=short, tab_order=410 + i, alt_text=alt)))
 
-    # Main charts row
-    chart_y = sub_y + 70 + 15
-    chart_h = 280
-    # Line: GuV Trend
+    # Row 3: Main charts — line (2 cols) + donut (2 cols)
+    row3_y = row2_y + row2_h + GAP
+    row3_h = 260
+    chart_w2 = COL_W * 2 + GAP  # 2 columns wide = 571
     v.append(("chart-pnl-trend",
-              line_chart("chart-pnl-trend", 260, chart_y, 720, chart_h, 500,
+              line_chart("chart-pnl-trend", CONTENT_X, row3_y, chart_w2, row3_h, 500,
                          "DimDate", "JahrMonat",
                          [("_Measures", "Zinsüberschuss"), ("_Measures", "Ergebnis vor Steuern")],
                          "GuV-Entwicklung: Zinsüberschuss und Ergebnis vor Steuern",
                          alt_text="Monatliche Entwicklung des Zinsüberschusses (Gold) und des Ergebnisses vor Steuern (Petrol) über den gesamten Zeitraum 2021–2025. Zeigt die ECB-Zinswende Mitte 2022 als klaren Wendepunkt.",
                          tab_order=500)))
-    # Donut: Segment
     v.append(("donut-segments",
-              donut("donut-segments", 990, chart_y, 430, chart_h, 510,
+              donut("donut-segments", CONTENT_X + chart_w2 + GAP, row3_y, chart_w2, row3_h, 501,
                     "DimSegment", "Segment", "_Measures", "Transaktionsvolumen brutto",
                     "Transaktionsvolumen brutto nach Segment",
                     alt_text="Verteilung des Brutto-Transaktionsvolumens auf die Segmente Retail, Corporate und Wealth. Zeigt den strategischen Mix der Bank.",
-                    tab_order=510)))
+                    tab_order=501)))
 
-    # Bottom row
-    bot_y = chart_y + chart_h + 15
-    bot_h = 180
-    # Bar: Kreditvolumen aktuell nach Region (aktueller Snapshot, damit Regionen unterschieden werden)
+    # Row 4: Region chart (3 cols) + 2 mini KPIs stacked (1 col)
+    row4_y = row3_y + row3_h + GAP
+    row4_h = 265  # taller so all regions visible
+    chart_w3 = COL_W * 3 + GAP * 2  # 3 columns = 864
     v.append(("bar-region",
-              bar_chart("bar-region", 260, bot_y, 720, bot_h, 520,
-                        "DimBranch", "Region", "_Measures", "Kreditvolumen Retail aktuell",
+              bar_chart("bar-region", CONTENT_X, row4_y, chart_w3, row4_h, 510,
+                        "DimCustomer", "Region", "_Measures", "Kreditvolumen Retail aktuell",
                         "Kreditvolumen Retail (aktuell) nach Bundesland",
                         alt_text="Aktueller Retail-Kreditbestand pro Bundesland zum Stichtag 31.12.2025. Zeigt regionale Marktanteile.",
-                        tab_order=520)))
-    # Two stacked mini cards
-    v.append(("card-tx-brutto",
-              card("card-tx-brutto", 990, bot_y, 210, 85, 530, "Transaktionsvolumen brutto",
-                   title="Transaktionsvolumen (brutto)", tab_order=530,
+                        tab_order=510)))
+    # 3 mini KPIs stacked in the right column
+    mini_col_x = CONTENT_X + chart_w3 + GAP
+    mini_h = (row4_h - GAP * 2) // 3  # 3 mini cards stacked
+    v.append(("mini-tx-brutto",
+              card("mini-tx-brutto", mini_col_x, row4_y, COL_W, mini_h, 520,
+                   "Transaktionsvolumen brutto",
+                   title="Transaktionsvolumen (brutto)", tab_order=520,
+                   value_font_size=22,
                    alt_text="Summe aller Transaktionsbeträge in absoluten Werten (Zu- und Abflüsse).")))
-    v.append(("card-tx-count",
-              card("card-tx-count", 1210, bot_y, 210, 85, 531, "Anzahl Transaktionen",
-                   title="Anzahl Transaktionen", tab_order=531,
+    v.append(("mini-tx-count",
+              card("mini-tx-count", mini_col_x, row4_y + mini_h + GAP, COL_W, mini_h, 521,
+                   "Anzahl Transaktionen",
+                   title="Anzahl Transaktionen", tab_order=521,
+                   value_font_size=22,
                    alt_text="Gesamtzahl aller ausgeführten Transaktionen.")))
-    v.append(("card-digital",
-              card("card-digital", 990, bot_y + 95, 210, 85, 532, "Digital-Anteil",
-                   title="Digital-Anteil", tab_order=532,
+    v.append(("mini-digital",
+              card("mini-digital", mini_col_x, row4_y + 2 * (mini_h + GAP), COL_W, mini_h, 522,
+                   "Digital-Anteil",
+                   title="Digital-Anteil", tab_order=522,
+                   value_font_size=22,
                    alt_text="Anteil der Transaktionen über die digitalen Kanäle Online und App.")))
-    v.append(("card-neukunden",
-              card("card-neukunden", 1210, bot_y + 95, 210, 85, 533, "Neukunden LTM",
-                   title="Neukunden LTM", tab_order=533,
-                   alt_text="Anzahl neuer Kunden in den letzten 12 Monaten bis zum Stichtag 31.12.2025.")))
     return v
 
 
@@ -779,7 +790,7 @@ def build_retail(hashes):
                     tab_order=501)))
     v.append(("bar-region",
               bar_chart("bar-region", 1090, mid_y, 330, mid_h, 502,
-                        "DimBranch", "Region", "_Measures", "Kreditvolumen Retail aktuell",
+                        "DimCustomer", "Region", "_Measures", "Kreditvolumen Retail aktuell",
                         "Kreditvolumen (aktuell) nach Region",
                         alt_text="Geografische Verteilung des aktuellen Retail-Kreditvolumens zum Stichtag.",
                         tab_order=502)))

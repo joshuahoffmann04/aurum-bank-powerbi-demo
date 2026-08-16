@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "card-tx-count",
+  "name": "mini-tx-brutto",
   "position": {
-    "x": 1210,
-    "y": 610,
-    "z": 531,
-    "height": 85,
-    "width": 210,
-    "tabOrder": 531
+    "x": 1139,
+    "y": 620,
+    "z": 520,
+    "height": 78,
+    "width": 278,
+    "tabOrder": 520
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Anzahl Transaktionen"
+                  "Property": "Transaktionsvolumen brutto"
                 }
               },
-              "queryRef": "_Measures.Anzahl Transaktionen",
-              "nativeQueryRef": "Anzahl Transaktionen",
+              "queryRef": "_Measures.Transaktionsvolumen brutto",
+              "nativeQueryRef": "Transaktionsvolumen brutto",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gesamtzahl aller ausgeführten Transaktionen.'"
+                  "Value": "'Summe aller Transaktionsbeträge in absoluten Werten (Zu- und Abflüsse).'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anzahl Transaktionen'"
+                  "Value": "'Transaktionsvolumen (brutto)'"
                 }
               }
             },

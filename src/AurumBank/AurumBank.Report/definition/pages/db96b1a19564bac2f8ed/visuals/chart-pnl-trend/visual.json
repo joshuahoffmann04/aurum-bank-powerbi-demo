@@ -3,10 +3,10 @@
   "name": "chart-pnl-trend",
   "position": {
     "x": 260,
-    "y": 315,
+    "y": 345,
     "z": 500,
-    "height": 280,
-    "width": 720,
+    "height": 260,
+    "width": 571,
     "tabOrder": 500
   },
   "visual": {

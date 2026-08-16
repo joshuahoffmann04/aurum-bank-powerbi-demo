@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "card-digital",
+  "name": "kpi-r1-3",
   "position": {
-    "x": 990,
-    "y": 705,
-    "z": 532,
-    "height": 85,
-    "width": 210,
-    "tabOrder": 532
+    "x": 1139,
+    "y": 120,
+    "z": 403,
+    "height": 105,
+    "width": 278,
+    "tabOrder": 403
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Digital-Anteil"
+                  "Property": "CET1-Quote"
                 }
               },
-              "queryRef": "_Measures.Digital-Anteil",
-              "nativeQueryRef": "Digital-Anteil",
+              "queryRef": "_Measures.CET1-Quote",
+              "nativeQueryRef": "CET1-Quote",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anteil der Transaktionen über die digitalen Kanäle Online und App.'"
+                  "Value": "'Kernkapitalquote gemäß Basel III. Regulatorischer Floor: 10,5 %.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Digital-Anteil'"
+                  "Value": "'CET1-Quote'"
                 }
               }
             },

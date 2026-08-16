@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "kpi-kredite",
+  "name": "kpi-r1-2",
   "position": {
-    "x": 1220,
+    "x": 846,
     "y": 120,
-    "z": 405,
-    "height": 100,
-    "width": 180,
-    "tabOrder": 405
+    "z": 402,
+    "height": 105,
+    "width": 278,
+    "tabOrder": 402
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Kreditvolumen aktuell"
+                  "Property": "Cost-Income-Ratio"
                 }
               },
-              "queryRef": "_Measures.Kreditvolumen aktuell",
-              "nativeQueryRef": "Kreditvolumen aktuell",
+              "queryRef": "_Measures.Cost-Income-Ratio",
+              "nativeQueryRef": "Cost-Income-Ratio",
               "active": true
             }
           ]
@@ -42,6 +42,24 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
                 }
               }
             },
@@ -87,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aktuelle Restschuld über das gesamte Kreditportfolio.'"
+                  "Value": "'Verwaltungsaufwand geteilt durch Erträge — niedriger ist besser.'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kreditvolumen aktuell'"
+                  "Value": "'Cost-Income-Ratio'"
                 }
               }
             },
