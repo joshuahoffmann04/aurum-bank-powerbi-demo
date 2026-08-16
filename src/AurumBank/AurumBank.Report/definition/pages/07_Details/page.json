@@ -4,8 +4,5 @@
   "displayName": "Details & Drill-Through",
   "displayOption": "FitToPage",
   "height": 900,
-  "width": 1440,
-  "pageBinding": {
-    "type": "Drillthrough"
-  }
+  "width": 1440
 }

@@ -1,13 +1,16 @@
 table DimSegment
+	lineageTag: a5af03fe-2969-452d-9558-3780de45f7b5
 
 	column SegmentKey
 		dataType: string
 		isHidden
+		lineageTag: 9156a314-6891-4afc-8806-0a934ec6516d
 		summarizeBy: none
 		sourceColumn: SegmentKey
 
 	column Segment
 		dataType: string
+		lineageTag: 1187e176-45e0-48a0-9a2e-5ab1bfdb015d
 		summarizeBy: none
 		sourceColumn: SegmentName
 
@@ -19,3 +22,4 @@ table DimSegment
 					Typed = Table.TransformColumnTypes(Silver, {{"SegmentKey", type text}, {"SegmentName", type text}})
 				in
 					Typed
+

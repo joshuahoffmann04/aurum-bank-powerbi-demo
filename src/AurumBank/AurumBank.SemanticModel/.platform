@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AurumBank"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6135dfc9-b2aa-47c7-ba9f-d2c68e32f48d"
+  }
+}

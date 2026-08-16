@@ -1,4 +1,7 @@
 expression SourcePath = "C:\Users\joshu\OneDrive\Projekte\PowerBI-Demo\data\AurumBank_RawData.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a049ddac-5559-4642-af81-a5f59bed6cbc
+
+	annotation PBI_ResultType = Text
 
 expression fnLoadSheet =
 		let
@@ -11,29 +14,55 @@ expression fnLoadSheet =
 					Promoted
 		in
 			LoadSheet
+	lineageTag: 36cdc71e-0053-4f85-a4d4-94265943a319
 
-expression bronze_Segments      = fnLoadSheet("Segments")      meta [PBI_ResultType="Table"]
-expression bronze_Industries    = fnLoadSheet("Industries")    meta [PBI_ResultType="Table"]
-expression bronze_Products      = fnLoadSheet("Products")      meta [PBI_ResultType="Table"]
-expression bronze_GLAccounts    = fnLoadSheet("GLAccounts")    meta [PBI_ResultType="Table"]
-expression bronze_Branches      = fnLoadSheet("Branches")      meta [PBI_ResultType="Table"]
-expression bronze_Employees     = fnLoadSheet("Employees")     meta [PBI_ResultType="Table"]
-expression bronze_Customers     = fnLoadSheet("Customers")     meta [PBI_ResultType="Table"]
-expression bronze_Accounts      = fnLoadSheet("Accounts")      meta [PBI_ResultType="Table"]
-expression bronze_Transactions  = fnLoadSheet("Transactions")  meta [PBI_ResultType="Table"]
+expression bronze_Segments = fnLoadSheet("Segments")      meta [PBI_ResultType="Table"]
+	lineageTag: 38fceb47-4a36-42b1-89e7-4657f4d6ee27
+
+expression bronze_Industries = fnLoadSheet("Industries")    meta [PBI_ResultType="Table"]
+	lineageTag: 42e6d66b-1bcb-401a-b132-b3c621520bef
+
+expression bronze_Products = fnLoadSheet("Products")      meta [PBI_ResultType="Table"]
+	lineageTag: 567cd1f4-afcf-4761-8138-ef880e047cc8
+
+expression bronze_GLAccounts = fnLoadSheet("GLAccounts")    meta [PBI_ResultType="Table"]
+	lineageTag: 7c6006c0-7dac-4535-b5b4-b94bcbe2f0be
+
+expression bronze_Branches = fnLoadSheet("Branches")      meta [PBI_ResultType="Table"]
+	lineageTag: 4edc14e8-a025-4769-94fc-1a8497bc5f5d
+
+expression bronze_Employees = fnLoadSheet("Employees")     meta [PBI_ResultType="Table"]
+	lineageTag: 23416cf1-906c-4c91-83d9-97f65b77d974
+
+expression bronze_Customers = fnLoadSheet("Customers")     meta [PBI_ResultType="Table"]
+	lineageTag: 5d9c16d1-6a3c-43fa-8f4e-f4114e9190d9
+
+expression bronze_Accounts = fnLoadSheet("Accounts")      meta [PBI_ResultType="Table"]
+	lineageTag: 86024b4e-5429-47dc-bba7-79c7f49fdff7
+
+expression bronze_Transactions = fnLoadSheet("Transactions")  meta [PBI_ResultType="Table"]
+	lineageTag: 33c23b92-06f0-400a-963c-92725a697805
+
 expression bronze_LoanPortfolio = fnLoadSheet("LoanPortfolio") meta [PBI_ResultType="Table"]
-expression bronze_AuMSnapshots  = fnLoadSheet("AuMSnapshots")  meta [PBI_ResultType="Table"]
+	lineageTag: 1fd3c722-f9e8-4385-88ef-717be9f7356e
+
+expression bronze_AuMSnapshots = fnLoadSheet("AuMSnapshots")  meta [PBI_ResultType="Table"]
+	lineageTag: 6ecf973b-898d-43ab-8752-14c73fa5094e
+
 expression bronze_GeneralLedger = fnLoadSheet("GeneralLedger") meta [PBI_ResultType="Table"]
-expression bronze_RiskMetrics   = fnLoadSheet("RiskMetrics")   meta [PBI_ResultType="Table"]
+	lineageTag: 5d9393af-5044-48be-ace7-7f7ad5a38a45
 
-expression silver_Segments =
-		let Src = bronze_Segments, T = Table.TransformColumns(Src, {{"SegmentName", Text.Trim, type text}}) in T
+expression bronze_RiskMetrics = fnLoadSheet("RiskMetrics")   meta [PBI_ResultType="Table"]
+	lineageTag: 12808879-1da0-4653-9ec0-24c7cb75e16c
 
-expression silver_Industries =
-		let Src = bronze_Industries, T = Table.TransformColumns(Src, {{"IndustryName", Text.Trim, type text}}) in T
+expression silver_Segments = let Src = bronze_Segments, T = Table.TransformColumns(Src, {{"SegmentName", Text.Trim, type text}}) in T
+	lineageTag: daebc0da-561a-444c-832e-f221ba7449b8
 
-expression silver_Products =
-		let Src = bronze_Products, T = Table.TransformColumns(Src, {{"ProductName", Text.Trim, type text}}) in T
+expression silver_Industries = let Src = bronze_Industries, T = Table.TransformColumns(Src, {{"IndustryName", Text.Trim, type text}}) in T
+	lineageTag: ee500536-65fd-498f-9cbd-8ad1c55b9a4c
+
+expression silver_Products = let Src = bronze_Products, T = Table.TransformColumns(Src, {{"ProductName", Text.Trim, type text}}) in T
+	lineageTag: eb2524e8-2689-475f-9c56-c64c9e5784e5
 
 expression silver_GLAccounts =
 		let
@@ -42,6 +71,7 @@ expression silver_GLAccounts =
 				each if [AccountParent] = null then 1 else 2, Int64.Type)
 		in
 			WithLevel
+	lineageTag: 7c93c425-6701-4da5-b3fe-7210eaa7822e
 
 expression silver_Branches =
 		let
@@ -49,9 +79,10 @@ expression silver_Branches =
 			Trimmed = Table.TransformColumns(Src, {{"City", Text.Trim, type text}, {"Region", Text.Trim, type text}})
 		in
 			Trimmed
+	lineageTag: ecbe621c-0046-4e47-a75f-5de733dc5136
 
-expression silver_Employees =
-		let Src = bronze_Employees, T = Table.TransformColumns(Src, {{"EmployeeName", Text.Trim, type text}}) in T
+expression silver_Employees = let Src = bronze_Employees, T = Table.TransformColumns(Src, {{"EmployeeName", Text.Trim, type text}}) in T
+	lineageTag: 1cf1fbb3-0287-4341-b35b-4fc2ed5aa17b
 
 expression silver_Customers =
 		let
@@ -61,6 +92,7 @@ expression silver_Customers =
 				each if [IsActive] then "Aktiv" else "Inaktiv", type text)
 		in
 			WithActiveText
+	lineageTag: 2c54da89-2887-41ba-b2dc-6907ccabe4df
 
 expression silver_Accounts =
 		let
@@ -68,6 +100,7 @@ expression silver_Accounts =
 			Cleaned = Table.SelectRows(Src, each [InitialBalance] <> null)
 		in
 			Cleaned
+	lineageTag: b96fb8de-5849-4842-ade0-f4f46342795d
 
 expression silver_Transactions =
 		let
@@ -76,6 +109,7 @@ expression silver_Transactions =
 				each if [Amount] >= 0 then "Zufluss" else "Abfluss", type text)
 		in
 			WithSign
+	lineageTag: 87516339-065e-48fa-8890-348ca0ae5178
 
 expression silver_LoanPortfolio =
 		let
@@ -84,9 +118,14 @@ expression silver_LoanPortfolio =
 				each if [IsNonPerforming] then "NPL" else "Performing", type text)
 		in
 			WithNPLFlag
+	lineageTag: 8e5da0a8-8f38-405a-b500-a0a8788bdd60
 
 expression silver_AuMSnapshots = bronze_AuMSnapshots
+	lineageTag: f0fa4387-8041-4bc2-aee8-4310936b38d2
 
 expression silver_GeneralLedger = bronze_GeneralLedger
+	lineageTag: 51898c6f-55b1-407a-8127-44f9e0262b10
 
 expression silver_RiskMetrics = bronze_RiskMetrics
+	lineageTag: 1bcc807d-6cee-444d-b56a-675f320ad15a
+

@@ -1,45 +1,55 @@
 table DimBranch
+	lineageTag: e0f1e917-09b0-4d0a-ab82-69eb2456dd6e
 
 	column BranchKey
 		dataType: int64
 		isHidden
+		lineageTag: 1bdc3cf3-814e-4cf0-bf96-3efb2d4d95de
 		summarizeBy: none
 		sourceColumn: BranchKey
 
 	column Filiale
 		dataType: string
+		lineageTag: 60928d78-5ccf-4512-9271-71d97d546590
 		summarizeBy: none
 		sourceColumn: BranchName
 
 	column Stadt
 		dataType: string
+		lineageTag: a05628e9-cbc8-4852-9eed-caecee28c8cb
+		dataCategory: City
 		summarizeBy: none
 		sourceColumn: City
-		dataCategory: City
 
 	column Region
 		dataType: string
+		lineageTag: 506780f4-66f1-4e97-bb74-9d5bd1543523
+		dataCategory: StateOrProvince
 		summarizeBy: none
 		sourceColumn: Region
-		dataCategory: StateOrProvince
 
 	column Latitude
 		dataType: double
+		lineageTag: b12fcf2b-ecd9-46a0-8bca-801ec2a12005
+		dataCategory: Latitude
 		summarizeBy: none
 		sourceColumn: Latitude
-		dataCategory: Latitude
 
 	column Longitude
 		dataType: double
+		lineageTag: bb36b611-5568-4e61-8e43-09510bb63344
+		dataCategory: Longitude
 		summarizeBy: none
 		sourceColumn: Longitude
-		dataCategory: Longitude
 
 	column Eröffnet
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: 1670343d-439c-4768-9d0e-699f805f7c2c
 		summarizeBy: none
 		sourceColumn: OpenedDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition DimBranch = m
 		mode: import
@@ -52,3 +62,4 @@ table DimBranch
 						{"OpenedDate", type date}})
 				in
 					Typed
+

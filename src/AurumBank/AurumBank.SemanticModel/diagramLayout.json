@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1869.5616638791125,
+            "y": 683.6460471251811
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "b125bd0c-1f47-4609-8524-c607f95d7e67",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 711.42832646157785,
+            "y": 0
+          },
+          "nodeIndex": "DimAccount",
+          "nodeLineageTag": "31f2aa2f-9caf-4d75-a342-8dab2e7a8441",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 718.04003965248125,
+            "y": 1055.6066045590655
+          },
+          "nodeIndex": "DimBranch",
+          "nodeLineageTag": "e0f1e917-09b0-4d0a-ab82-69eb2456dd6e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 264.33694549575489,
+            "y": 647.4440017023876
+          },
+          "nodeIndex": "DimCustomer",
+          "nodeLineageTag": "4ba68828-9938-4c69-8b37-a143663a9726",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 838.77263168125762,
+            "y": 616.87203703776538
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "8ed8b538-c35f-4006-8f3e-d70322f16587",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 849.3515691534617,
+            "y": 1467.2920942503622
+          },
+          "nodeIndex": "DimEmployee",
+          "nodeLineageTag": "0a6c7c77-ec57-4efc-91ec-315c799917b9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 28.263552612022409,
+            "y": 460.848386499949
+          },
+          "nodeIndex": "DimIndustry",
+          "nodeLineageTag": "5b25e767-61d3-4e51-a149-2c3fdd2ea213",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 459.01262640488136,
+            "y": 286.61160064643377
+          },
+          "nodeIndex": "DimProduct",
+          "nodeLineageTag": "d6e02675-498a-411b-a6cf-8610be4e6996",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 802.01123164792114
+          },
+          "nodeIndex": "DimSegment",
+          "nodeLineageTag": "a5af03fe-2969-452d-9558-3780de45f7b5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910.1564106466285,
+            "y": 387.68548969129677
+          },
+          "nodeIndex": "FactAuM",
+          "nodeLineageTag": "1dbbbf86-bbdb-4d6e-9bc6-167f480e19d5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1469.979847283633,
+            "y": 1017.3858034273235
+          },
+          "nodeIndex": "FactGL",
+          "nodeLineageTag": "a4fecbc9-e2b3-4f02-9a63-593fb217d58f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1307.8419003379254,
+            "y": 138.95552471789608
+          },
+          "nodeIndex": "FactLoanPortfolio",
+          "nodeLineageTag": "1c36afb3-91f8-4cfc-8716-9f035e668cf0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1307.8419003379254,
+            "y": 653.70031373602683
+          },
+          "nodeIndex": "FactRiskMetrics",
+          "nodeLineageTag": "d648c923-a12e-4f7d-bdd7-60764c5426ea",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 512.47092095533174,
+            "y": 591.92111486776867
+          },
+          "nodeIndex": "FactTransactions",
+          "nodeLineageTag": "9dbbd6ff-6805-4e17-abc9-7abe1cf0f598",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Alle Tabellen",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Alle Tabellen",
+  "defaultDiagram": "Alle Tabellen"
+}

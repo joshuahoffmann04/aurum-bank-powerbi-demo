@@ -1,59 +1,72 @@
 table FactTransactions
+	lineageTag: 9dbbd6ff-6805-4e17-abc9-7abe1cf0f598
 
 	column TransactionKey
 		dataType: int64
 		isHidden
+		lineageTag: 4c8a1eab-1276-4612-b404-15f5523bb03a
 		summarizeBy: none
 		sourceColumn: TransactionKey
 
 	column Datum
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: 72d4b8d3-9f6c-4372-bf5d-cdc9f71b9742
 		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column AccountKey
 		dataType: int64
 		isHidden
+		lineageTag: 889456da-53b6-4b4b-9f7b-d2fc88297621
 		summarizeBy: none
 		sourceColumn: AccountKey
 
 	column CustomerKey
 		dataType: int64
 		isHidden
+		lineageTag: d5cc410a-9bdc-4c48-94cf-b40e1e2f4134
 		summarizeBy: none
 		sourceColumn: CustomerKey
 
 	column ProductKey
 		dataType: int64
 		isHidden
+		lineageTag: 63c3847a-bcda-4d6f-962f-150c00e9664f
 		summarizeBy: none
 		sourceColumn: ProductKey
 
 	column BranchKey
 		dataType: int64
 		isHidden
+		lineageTag: 4f8612af-9d63-4fc7-9a86-c3694fbe6c90
 		summarizeBy: none
 		sourceColumn: BranchKey
 
 	column Betrag
 		dataType: decimal
-		formatString: "#.##0,00 €;-#.##0,00 €;–"
+		formatString: #.##0,00 €;-#.##0,00 €;–
+		lineageTag: c8766fa1-8f52-4dea-9035-acb032fbf3bf
 		summarizeBy: sum
 		sourceColumn: Amount
 
 	column Transaktionstyp
 		dataType: string
+		lineageTag: 6c058d70-37f3-4974-b5b7-24ca616a6180
 		summarizeBy: none
 		sourceColumn: TransactionType
 
 	column Kanal
 		dataType: string
+		lineageTag: 78ab3d3b-7e8d-4cc9-917f-8f0e13b3b002
 		summarizeBy: none
 		sourceColumn: Channel
 
 	column Vorzeichen
 		dataType: string
+		lineageTag: f0b4aad3-6d1b-4e49-b942-8e40bb2b9e7f
 		summarizeBy: none
 		sourceColumn: Vorzeichen
 
@@ -70,3 +83,4 @@ table FactTransactions
 						{"Channel", type text}, {"Vorzeichen", type text}})
 				in
 					Typed
+

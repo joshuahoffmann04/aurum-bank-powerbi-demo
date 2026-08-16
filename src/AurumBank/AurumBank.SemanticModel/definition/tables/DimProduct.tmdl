@@ -1,29 +1,35 @@
 table DimProduct
+	lineageTag: d6e02675-498a-411b-a6cf-8610be4e6996
 
 	column ProductKey
 		dataType: int64
 		isHidden
+		lineageTag: 675802e2-cb37-4414-9eda-f4a9acdf4487
 		summarizeBy: none
 		sourceColumn: ProductKey
 
 	column Produkt
 		dataType: string
+		lineageTag: 5baa17a6-87ba-4acf-be95-af184d59d38b
 		summarizeBy: none
 		sourceColumn: ProductName
 
 	column Produktkategorie
 		dataType: string
+		lineageTag: b8fe2a78-843d-4f1a-a265-d38bbb2ea241
 		summarizeBy: none
 		sourceColumn: ProductCategory
 
 	column Produktunterkategorie
 		dataType: string
+		lineageTag: 758a77d7-80c8-40b0-b920-05dacb5ef4cc
 		summarizeBy: none
 		sourceColumn: ProductSubCategory
 
 	column SegmentKey
 		dataType: string
 		isHidden
+		lineageTag: 8b931763-60f9-4c73-b429-92a8e3e9af1e
 		summarizeBy: none
 		sourceColumn: SegmentKey
 
@@ -38,3 +44,4 @@ table DimProduct
 						{"SegmentKey", type text}})
 				in
 					Typed
+

@@ -1,71 +1,88 @@
 table FactLoanPortfolio
+	lineageTag: 1c36afb3-91f8-4cfc-8716-9f035e668cf0
 
 	column LoanKey
 		dataType: int64
 		isHidden
+		lineageTag: acedf1ec-0d67-4ac8-81fe-f766f8a35eee
 		summarizeBy: none
 		sourceColumn: LoanKey
 
 	column SnapshotDate
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: 5f485adf-730b-445b-94cf-d0e26f31d3a9
 		summarizeBy: none
 		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column CustomerKey
 		dataType: int64
 		isHidden
+		lineageTag: 1acf3383-bd9a-4839-9508-2e5a3ab69211
 		summarizeBy: none
 		sourceColumn: CustomerKey
 
 	column ProductKey
 		dataType: int64
 		isHidden
+		lineageTag: 563e2ed7-bd54-4e6a-97e6-e831f1ddfbbd
 		summarizeBy: none
 		sourceColumn: ProductKey
 
 	column SegmentKey
 		dataType: string
 		isHidden
+		lineageTag: d975d076-445a-4c39-87b0-8cbaaee5d0a3
 		summarizeBy: none
 		sourceColumn: SegmentKey
 
 	column Ursprungsbetrag
 		dataType: decimal
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
+		lineageTag: 1aacb61f-c381-48ac-baba-5d6b73e1ace5
 		summarizeBy: sum
 		sourceColumn: OriginalAmount
 
 	column Restschuld
 		dataType: decimal
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
+		lineageTag: fe88380b-bf59-484a-81c3-fb636dd8e998
 		summarizeBy: sum
 		sourceColumn: OutstandingAmount
 
 	column Zinssatz
 		dataType: double
 		formatString: 0.00%
+		lineageTag: 8d32633b-a512-42f8-b28a-6aaf304bda83
 		summarizeBy: average
 		sourceColumn: InterestRate
 
 	column Endfälligkeit
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: b6d710a5-acd3-444a-8739-e889b6a279ca
 		summarizeBy: none
 		sourceColumn: MaturityDate
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Rating
 		dataType: string
+		lineageTag: 5035544a-f7d2-4e4c-9c3d-59ce3123cdf9
 		summarizeBy: none
 		sourceColumn: RatingGrade
 
 	column IstNPL
 		dataType: boolean
+		lineageTag: e7d5cbb5-3243-493c-b6d2-272cbd3e0f9b
 		summarizeBy: none
 		sourceColumn: IsNonPerforming
 
 	column NPLKennzeichen
 		dataType: string
+		lineageTag: 1c0786da-bb55-4a62-926f-7342000ea19a
 		summarizeBy: none
 		sourceColumn: NPLKennzeichen
 
@@ -83,3 +100,4 @@ table FactLoanPortfolio
 						{"IsNonPerforming", type logical}, {"NPLKennzeichen", type text}})
 				in
 					Typed
+

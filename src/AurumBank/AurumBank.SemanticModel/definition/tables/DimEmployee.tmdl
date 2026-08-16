@@ -1,32 +1,40 @@
 table DimEmployee
+	lineageTag: 0a6c7c77-ec57-4efc-91ec-315c799917b9
 
 	column EmployeeKey
 		dataType: int64
 		isHidden
+		lineageTag: 64cb90b0-735b-4c87-9c40-287126ac32db
 		summarizeBy: none
 		sourceColumn: EmployeeKey
 
 	column Mitarbeiter
 		dataType: string
+		lineageTag: 337bc200-7cfb-451a-86ac-b2432fbbf602
 		summarizeBy: none
 		sourceColumn: EmployeeName
 
 	column Rolle
 		dataType: string
+		lineageTag: 8dcdd519-5fe3-45c3-9d1b-c7109be3f8fa
 		summarizeBy: none
 		sourceColumn: Role
 
 	column BranchKey
 		dataType: int64
 		isHidden
+		lineageTag: 38169a5d-54f1-4458-a1cf-b8207ae0db15
 		summarizeBy: none
 		sourceColumn: BranchKey
 
 	column Eintrittsdatum
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: 7fb6f6f8-ef59-4b30-bd91-0e31673b1ea6
 		summarizeBy: none
 		sourceColumn: HireDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition DimEmployee = m
 		mode: import
@@ -38,3 +46,4 @@ table DimEmployee
 						{"Role", type text}, {"BranchKey", Int64.Type}, {"HireDate", type date}})
 				in
 					Typed
+

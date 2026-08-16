@@ -1,68 +1,71 @@
-table '_Measures'
+table _Measures
+	lineageTag: b125bd0c-1f47-4609-8524-c607f95d7e67
 
-	measure 'Bilanzsumme' =
-			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "1000")
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Bilanzsumme = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "1000")
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
+		lineageTag: 0881f097-7d1d-41b3-a3fd-c290d891c661
 
-	measure 'Eigenkapital' =
-			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "3000")
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Eigenkapital = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "3000")
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
+		lineageTag: 7edb8c66-189e-450c-b411-96a9c9fddbd2
 
-	measure 'RWA' =
-			AVERAGE(FactRiskMetrics[RWA])
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure RWA = AVERAGE(FactRiskMetrics[RWA])
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
+		lineageTag: bc34f120-90aa-4a8c-8d39-7c4abf6a89ea
 
-	measure 'Kundeneinlagen' =
-			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "2100")
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Kundeneinlagen = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "2100")
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
+		lineageTag: 3fdb59cd-657c-42ba-9329-c27d2e43cb48
 
-	measure 'Zinsüberschuss' =
+	measure Zinsüberschuss =
 			VAR interestIncome = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Interest Income")
 			VAR interestExpense = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Interest Expense")
 			RETURN interestIncome - interestExpense
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 02 GuV
+		lineageTag: 288356e5-eec8-491c-a72a-fd984cda2963
 
-	measure 'Provisionsüberschuss' =
+	measure Provisionsüberschuss =
 			VAR commissionIncome = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Commission Income")
 			VAR commissionExpense = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Commission Expense")
 			RETURN commissionIncome - commissionExpense
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 02 GuV
+		lineageTag: 0c115649-04aa-496c-9fda-50190ec0ba9a
 
-	measure 'Verwaltungsaufwand' =
-			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "OpEx", DimAccount[Elternkonto] = BLANK())
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Verwaltungsaufwand = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "OpEx", DimAccount[Elternkonto] = BLANK())
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 02 GuV
+		lineageTag: 32a0944e-f11c-4629-aab5-91145c252421
 
-	measure 'Risikovorsorge' =
-			CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Risk")
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Risikovorsorge = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontokategorie] = "Risk")
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 02 GuV
+		lineageTag: c259bf7b-cad2-4043-9c65-11483c035d3c
 
-	measure 'Ergebnis vor Steuern' =
-			[Zinsüberschuss] + [Provisionsüberschuss] - [Verwaltungsaufwand] - [Risikovorsorge]
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure 'Ergebnis vor Steuern' = [Zinsüberschuss] + [Provisionsüberschuss] - [Verwaltungsaufwand] - [Risikovorsorge]
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 02 GuV
+		lineageTag: 8653698b-fd63-4463-be8b-aea90b3662ac
 
-	measure 'Cost-Income-Ratio' =
-			DIVIDE([Verwaltungsaufwand], [Zinsüberschuss] + [Provisionsüberschuss])
+	measure Cost-Income-Ratio = DIVIDE([Verwaltungsaufwand], [Zinsüberschuss] + [Provisionsüberschuss])
 		formatString: 0.0%
 		displayFolder: 02 GuV
+		lineageTag: 4d736331-abf9-48cc-8239-2ed3ca25348d
 
-	measure 'Return on Equity' =
-			DIVIDE([Ergebnis vor Steuern], [Eigenkapital])
+	measure 'Return on Equity' = DIVIDE([Ergebnis vor Steuern], [Eigenkapital])
 		formatString: 0.00%
 		displayFolder: 02 GuV
+		lineageTag: 2218a308-c600-4b38-8278-f27b29116fd2
 
-	measure 'Aktive Kunden' =
-			CALCULATE(DISTINCTCOUNT(DimCustomer[CustomerKey]), DimCustomer[AktivStatus] = "Aktiv")
-		formatString: "#.##0"
+	measure 'Aktive Kunden' = CALCULATE(DISTINCTCOUNT(DimCustomer[CustomerKey]), DimCustomer[AktivStatus] = "Aktiv")
+		formatString: #.##0
 		displayFolder: 03 Retail
+		lineageTag: 81ba5f50-6113-4770-8e55-c82c79813ca5
 
 	measure 'Neukunden LTM' =
 			VAR lastDay = MAX(DimDate[Date])
@@ -71,84 +74,88 @@ table '_Measures'
 				DISTINCTCOUNT(DimCustomer[CustomerKey]),
 				DimCustomer[Beitrittsdatum] >= firstDay && DimCustomer[Beitrittsdatum] <= lastDay
 			)
-		formatString: "#.##0"
+		formatString: #.##0
 		displayFolder: 03 Retail
+		lineageTag: 6d66cd64-a9c8-4928-925f-c68c35341ed1
 
 	measure 'Kontobestand Retail' =
 			CALCULATE(SUM(FactTransactions[Betrag]),
 				CROSSFILTER(FactTransactions[CustomerKey], DimCustomer[CustomerKey], BOTH),
 				DimSegment[SegmentKey] = "RET"
 			)
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 03 Retail
+		lineageTag: 700bedef-5b03-4d20-a507-daeb90798334
 
-	measure 'Kreditvolumen Retail' =
-			CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SegmentKey] = "RET")
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure 'Kreditvolumen Retail' = CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SegmentKey] = "RET")
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 03 Retail
+		lineageTag: 2e811cac-1ce1-4c22-a07d-cc792876a79a
 
-	measure 'Transaktionsvolumen' =
-			SUM(FactTransactions[Betrag])
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Transaktionsvolumen = SUM(FactTransactions[Betrag])
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 03 Retail
+		lineageTag: 953423ad-a147-4d38-b52e-13d9cc3be812
 
-	measure 'Anzahl Transaktionen' =
-			COUNTROWS(FactTransactions)
-		formatString: "#.##0"
+	measure 'Anzahl Transaktionen' = COUNTROWS(FactTransactions)
+		formatString: #.##0
 		displayFolder: 03 Retail
+		lineageTag: 2169f1cc-5b59-4c76-be52-92a7818a8016
 
-	measure 'Firmenkredit-Exposure' =
-			CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SegmentKey] = "COR")
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure Firmenkredit-Exposure = CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SegmentKey] = "COR")
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 04 Corporate
+		lineageTag: b98975fb-c971-4e7b-9407-750dec66c809
 
-	measure 'NPL-Quote' =
+	measure NPL-Quote =
 			VAR nplExposure = CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[IstNPL] = TRUE())
 			VAR totalExposure = SUM(FactLoanPortfolio[Restschuld])
 			RETURN DIVIDE(nplExposure, totalExposure)
 		formatString: 0.00%
 		displayFolder: 04 Corporate
+		lineageTag: c51818e9-7417-4c9c-8a4d-3230dd6c28a5
 
-	measure 'Top-20-Exposure' =
+	measure Top-20-Exposure =
 			VAR topLoans = TOPN(20, VALUES(FactLoanPortfolio[LoanKey]), [Firmenkredit-Exposure], DESC)
 			RETURN CALCULATE([Firmenkredit-Exposure], KEEPFILTERS(topLoans))
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 04 Corporate
+		lineageTag: b91cb5de-897f-4dc7-8110-8aa46d192531
 
-	measure 'AuM' =
-			AVERAGEX(VALUES(DimDate[Date]), CALCULATE(SUM(FactAuM[AuM])))
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure AuM = AVERAGEX(VALUES(DimDate[Date]), CALCULATE(SUM(FactAuM[AuM])))
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 05 Wealth
+		lineageTag: b95968c5-2795-4c65-9c8a-ed3799c0d559
 
-	measure 'Netto-Zufluss AuM' =
-			SUM(FactAuM[NettoZufluss])
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure 'Netto-Zufluss AuM' = SUM(FactAuM[NettoZufluss])
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 05 Wealth
+		lineageTag: e1b7cb07-8c76-403a-92e4-58a535a86c8a
 
-	measure 'AuM YTD' =
-			TOTALYTD([AuM], DimDate[Date])
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure 'AuM YTD' = TOTALYTD([AuM], DimDate[Date])
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 05 Wealth
+		lineageTag: 0b2ed572-9e56-4df0-8a96-ac1810ea8760
 
-	measure 'CET1-Quote' =
-			AVERAGE(FactRiskMetrics[CET1Quote])
+	measure CET1-Quote = AVERAGE(FactRiskMetrics[CET1Quote])
 		formatString: 0.00%
 		displayFolder: 06 Risk
+		lineageTag: 0474dda0-60b4-4846-881b-fc1e2787cc86
 
-	measure 'LCR' =
-			AVERAGE(FactRiskMetrics[LCR])
+	measure LCR = AVERAGE(FactRiskMetrics[LCR])
 		formatString: 0.00%
 		displayFolder: 06 Risk
+		lineageTag: 1eef6582-4a66-48c0-bc7a-5bf305d460c6
 
-	measure 'NSFR' =
-			AVERAGE(FactRiskMetrics[NSFR])
+	measure NSFR = AVERAGE(FactRiskMetrics[NSFR])
 		formatString: 0.00%
 		displayFolder: 06 Risk
+		lineageTag: 98437214-9c17-44ea-844f-d92a4ce004c5
 
-	measure 'RWA-Dichte' =
-			DIVIDE([RWA], [Bilanzsumme])
+	measure RWA-Dichte = DIVIDE([RWA], [Bilanzsumme])
 		formatString: 0.00%
 		displayFolder: 06 Risk
+		lineageTag: e496288c-d7ec-45af-b453-4e3c556c6203
 
 	measure 'Zinsüberschuss YoY' =
 			VAR curr = [Zinsüberschuss]
@@ -156,6 +163,7 @@ table '_Measures'
 			RETURN DIVIDE(curr - prev, prev)
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 07 Time Intelligence
+		lineageTag: 08fdaccd-5392-4169-8091-8f8ae4595450
 
 	measure 'Bilanzsumme YoY' =
 			VAR curr = [Bilanzsumme]
@@ -163,11 +171,12 @@ table '_Measures'
 			RETURN DIVIDE(curr - prev, prev)
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 07 Time Intelligence
+		lineageTag: c9877947-e367-4817-a51f-17026db089ff
 
-	measure 'Ergebnis YTD' =
-			TOTALYTD([Ergebnis vor Steuern], DimDate[Date])
-		formatString: "#.##0 €;-#.##0 €;–"
+	measure 'Ergebnis YTD' = TOTALYTD([Ergebnis vor Steuern], DimDate[Date])
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 07 Time Intelligence
+		lineageTag: e3ed0222-663c-4279-ba88-4bc34008fb32
 
 	measure 'Kreditvolumen LTM' =
 			VAR lastDay = MAX(DimDate[Date])
@@ -176,10 +185,19 @@ table '_Measures'
 				SUM(FactLoanPortfolio[Restschuld]),
 				DimDate[Date] >= firstDay && DimDate[Date] <= lastDay
 			)
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 07 Time Intelligence
+		lineageTag: 2f696c2a-5ea8-4d96-b00c-96ada4eb77f1
 
-	partition '_Measures' = m
+	column Dummy
+		dataType: string
+		lineageTag: d581f364-612f-42aa-a348-f2f0e96f686d
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
 		mode: import
 		source =
 				let
@@ -188,3 +206,4 @@ table '_Measures'
 					Source
 
 	annotation PBI_ResultType = Table
+

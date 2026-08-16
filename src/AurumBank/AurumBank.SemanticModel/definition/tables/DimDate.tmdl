@@ -1,67 +1,90 @@
 table DimDate
+	lineageTag: 8ed8b538-c35f-4006-8f3e-d70322f16587
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
-		formatString: dd.MM.yyyy
-		summarizeBy: none
 		isKey
+		formatString: dd.MM.yyyy
+		lineageTag: 22dbc277-d3e7-4f49-b4fd-3685846cb7f0
+		summarizeBy: none
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Jahr
 		dataType: int64
 		formatString: 0
+		lineageTag: 8fc40e06-b436-4a72-a369-aee9b80baaac
 		summarizeBy: none
 		sourceColumn: Year
 
 	column Quartal
 		dataType: string
+		lineageTag: 420f699e-5c30-4b5d-a666-63fbf22b1f47
 		summarizeBy: none
 		sourceColumn: QuarterName
 
 	column Monat
 		dataType: int64
 		formatString: 0
+		lineageTag: 149b1282-cc9a-4049-9bf4-6e623628fe5f
 		summarizeBy: none
 		sourceColumn: Month
 
 	column Monatsname
 		dataType: string
+		lineageTag: e09fcbb7-fb7e-481a-bff7-eef5a5dd5fa4
 		summarizeBy: none
 		sourceColumn: MonthName
 		sortByColumn: Monat
 
 	column MonatKurz
 		dataType: string
+		lineageTag: a78ceb93-9319-4362-b93f-7454417e8cc4
 		summarizeBy: none
 		sourceColumn: MonthShort
 		sortByColumn: Monat
 
 	column Tag
 		dataType: int64
+		lineageTag: ead4c9e3-f706-4bc7-ac99-6885fe3cb1ed
 		summarizeBy: none
 		sourceColumn: DayOfMonth
 
 	column Wochentag
 		dataType: int64
+		lineageTag: 0006e925-aaa1-4694-8701-4619b565ad8a
 		summarizeBy: none
 		sourceColumn: DayOfWeek
 
 	column WochentagKurz
 		dataType: string
+		lineageTag: 55fce8b4-5027-4c53-9740-18adac0356ab
 		summarizeBy: none
 		sourceColumn: DayNameShort
 		sortByColumn: Wochentag
 
 	column IstWochenende
 		dataType: boolean
+		lineageTag: e530841a-debf-42fb-a948-d3587476729c
 		summarizeBy: none
 		sourceColumn: IsWeekend
 
 	column JahrMonat
 		dataType: string
+		lineageTag: 7847ceb3-2911-48fd-9924-d88c3ae8c20f
 		summarizeBy: none
 		sourceColumn: YearMonth
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fc75a964-5f83-4b3a-9ed7-6aec106c96f8
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
 
 	partition DimDate = m
 		mode: import
@@ -85,3 +108,4 @@ table DimDate
 					AddYearMonth
 
 	annotation PBI_ResultType = Table
+

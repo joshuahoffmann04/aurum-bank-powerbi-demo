@@ -1,32 +1,40 @@
 table FactRiskMetrics
+	lineageTag: d648c923-a12e-4f7d-bdd7-60764c5426ea
 
 	column SnapshotDate
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: a7c641df-587f-4be0-bb49-42bbbddd20c0
 		summarizeBy: none
 		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column CET1Quote
 		dataType: double
 		formatString: 0.00%
+		lineageTag: 36b14cd9-709d-47aa-be60-d7d3c872327c
 		summarizeBy: average
 		sourceColumn: CET1Ratio
 
 	column LCR
 		dataType: double
 		formatString: 0.00%
+		lineageTag: ac002d3a-a6cb-4b05-add0-52471ba5ee95
 		summarizeBy: average
 		sourceColumn: LCR
 
 	column NSFR
 		dataType: double
 		formatString: 0.00%
+		lineageTag: c0f57620-7f3a-43d6-b6f0-f97e9c4f53ac
 		summarizeBy: average
 		sourceColumn: NSFR
 
 	column RWA
 		dataType: decimal
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
+		lineageTag: 77ea162d-2516-4b8f-93c7-1aa86d523ee9
 		summarizeBy: sum
 		sourceColumn: RWA
 
@@ -40,3 +48,4 @@ table FactRiskMetrics
 						{"LCR", type number}, {"NSFR", type number}, {"RWA", Currency.Type}})
 				in
 					Typed
+

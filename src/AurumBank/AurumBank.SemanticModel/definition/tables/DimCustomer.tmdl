@@ -1,52 +1,64 @@
 table DimCustomer
+	lineageTag: 4ba68828-9938-4c69-8b37-a143663a9726
 
 	column CustomerKey
 		dataType: int64
 		isHidden
+		lineageTag: 74819729-074e-4c98-85a7-fea9d2c2f5c6
 		summarizeBy: none
 		sourceColumn: CustomerKey
 
 	column Kunde
 		dataType: string
+		lineageTag: 3626e7e1-f8f7-4b7a-a07d-af3adc777614
 		summarizeBy: none
 		sourceColumn: CustomerName
 
 	column SegmentKey
 		dataType: string
 		isHidden
+		lineageTag: cf34c757-686e-4389-bf3f-796e1580f5b6
 		summarizeBy: none
 		sourceColumn: SegmentKey
 
 	column IndustryKey
 		dataType: int64
 		isHidden
+		lineageTag: 4cb510d7-1d6f-4c9e-a5b7-25d4eab7ceba
 		summarizeBy: none
 		sourceColumn: IndustryKey
 
 	column BranchKey
 		dataType: int64
 		isHidden
+		lineageTag: d00d19eb-2bcb-4305-bcef-f45b964c698c
 		summarizeBy: none
 		sourceColumn: BranchKey
 
 	column Altersgruppe
 		dataType: string
+		lineageTag: ce767dbe-67ee-45b6-b7b4-fcf19b3f3435
 		summarizeBy: none
 		sourceColumn: AgeBand
 
 	column Beitrittsdatum
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: 8deff7b0-31e6-4a4e-9f2a-956b04d2c770
 		summarizeBy: none
 		sourceColumn: JoinDate
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Region
 		dataType: string
+		lineageTag: 1813fecf-8d30-4bc3-8b59-a5568e157823
 		summarizeBy: none
 		sourceColumn: Region
 
 	column AktivStatus
 		dataType: string
+		lineageTag: bacee94a-f23f-442b-80f0-7555025a4792
 		summarizeBy: none
 		sourceColumn: AktivStatus
 
@@ -66,3 +78,4 @@ table DimCustomer
 						"AgeBand","JoinDate","Region","AktivStatus"})
 				in
 					Kept
+

@@ -1,33 +1,40 @@
 table DimAccount
+	lineageTag: 31f2aa2f-9caf-4d75-a342-8dab2e7a8441
 
 	column AccountKey
 		dataType: int64
 		isHidden
+		lineageTag: 56d21d6a-7e6f-41d3-9c41-48be2d0e490b
 		summarizeBy: none
 		sourceColumn: AccountKey
 
 	column Kontocode
 		dataType: string
+		lineageTag: 9a3f58cd-a141-4aab-9d69-0cf2a0ce4910
 		summarizeBy: none
 		sourceColumn: AccountCode
 
 	column Kontobezeichnung
 		dataType: string
+		lineageTag: 728b6683-e159-4a88-9c1a-c1b7f706e601
 		summarizeBy: none
 		sourceColumn: AccountName
 
 	column Kontokategorie
 		dataType: string
+		lineageTag: bdc33ee2-ebaa-4f39-b3ef-8bd2c6443621
 		summarizeBy: none
 		sourceColumn: AccountCategory
 
 	column Elternkonto
 		dataType: string
+		lineageTag: fe1109d6-6aec-4b02-bdf2-733eed86c5af
 		summarizeBy: none
 		sourceColumn: AccountParent
 
 	column Ebene
 		dataType: int64
+		lineageTag: e11b6e13-8077-4f4d-aaa4-7e0d176053f7
 		summarizeBy: none
 		sourceColumn: AccountLevel
 
@@ -42,3 +49,4 @@ table DimAccount
 						{"AccountParent", type text}, {"AccountLevel", Int64.Type}})
 				in
 					Typed
+

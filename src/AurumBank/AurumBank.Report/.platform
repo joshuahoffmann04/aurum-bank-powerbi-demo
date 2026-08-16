@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AurumBank"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "39555f68-6300-49c2-887d-2069934a6a0b"
+  }
+}

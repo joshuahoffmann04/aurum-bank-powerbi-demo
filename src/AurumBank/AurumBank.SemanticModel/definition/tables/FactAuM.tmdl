@@ -1,37 +1,46 @@
 table FactAuM
+	lineageTag: 1dbbbf86-bbdb-4d6e-9bc6-167f480e19d5
 
 	column SnapshotDate
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: cde5ea20-ce53-4fc4-b5a2-f7679929fbf3
 		summarizeBy: none
 		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column CustomerKey
 		dataType: int64
 		isHidden
+		lineageTag: 6d93bde9-18eb-43bf-b83a-2b51cc9cbf24
 		summarizeBy: none
 		sourceColumn: CustomerKey
 
 	column EmployeeKey
 		dataType: int64
 		isHidden
+		lineageTag: fb24700b-f363-4d49-b4b0-1dd2de2d7b36
 		summarizeBy: none
 		sourceColumn: EmployeeKey
 
 	column AuM
 		dataType: decimal
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
+		lineageTag: 4a42bc2c-6dad-4391-bc8c-5e0ab591136d
 		summarizeBy: sum
 		sourceColumn: AuMAmount
 
 	column Anlageklasse
 		dataType: string
+		lineageTag: 1ccb4139-2e06-4b52-981d-d4b585e9a76a
 		summarizeBy: none
 		sourceColumn: AssetClass
 
 	column NettoZufluss
 		dataType: decimal
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
+		lineageTag: 31594ded-6fd3-42e5-8308-df0228d16ff5
 		summarizeBy: sum
 		sourceColumn: NetInflow
 
@@ -46,3 +55,4 @@ table FactAuM
 						{"AssetClass", type text}, {"NetInflow", Currency.Type}})
 				in
 					Typed
+

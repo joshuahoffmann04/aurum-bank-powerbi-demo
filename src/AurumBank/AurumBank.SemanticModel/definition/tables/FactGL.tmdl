@@ -1,20 +1,26 @@
 table FactGL
+	lineageTag: a4fecbc9-e2b3-4f02-9a63-593fb217d58f
 
 	column SnapshotDate
 		dataType: dateTime
 		formatString: dd.MM.yyyy
+		lineageTag: d8a94610-a110-481f-948e-f5502e205d42
 		summarizeBy: none
 		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column AccountKey
 		dataType: int64
 		isHidden
+		lineageTag: 0a6f8158-f0d8-4fca-90a1-a9820d31f186
 		summarizeBy: none
 		sourceColumn: AccountKey
 
 	column Betrag
 		dataType: decimal
-		formatString: "#.##0 €;-#.##0 €;–"
+		formatString: #.##0 €;-#.##0 €;–
+		lineageTag: 2b3d9081-8d8b-417a-ab5a-2fe545279464
 		summarizeBy: sum
 		sourceColumn: Amount
 
@@ -27,3 +33,4 @@ table FactGL
 						{{"SnapshotDate", type date}, {"AccountKey", Int64.Type}, {"Amount", Currency.Type}})
 				in
 					Typed
+

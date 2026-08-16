@@ -66,3 +66,4 @@ relationship DimCustomer_DimBranch
 relationship DimEmployee_DimBranch
 	fromColumn: DimEmployee.BranchKey
 	toColumn: DimBranch.BranchKey
+

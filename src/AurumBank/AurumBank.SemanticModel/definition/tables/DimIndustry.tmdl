@@ -1,18 +1,22 @@
 table DimIndustry
+	lineageTag: 5b25e767-61d3-4e51-a149-2c3fdd2ea213
 
 	column IndustryKey
 		dataType: int64
 		isHidden
+		lineageTag: 9d656484-0f05-46d9-aeaa-a9962f543f48
 		summarizeBy: none
 		sourceColumn: IndustryKey
 
 	column NACECode
 		dataType: string
+		lineageTag: 35856399-b0d9-4d63-b286-629a69402832
 		summarizeBy: none
 		sourceColumn: NACECode
 
 	column Branche
 		dataType: string
+		lineageTag: acef6d99-ac59-43de-8427-b428fa321458
 		summarizeBy: none
 		sourceColumn: IndustryName
 
@@ -25,3 +29,4 @@ table DimIndustry
 						{{"IndustryKey", Int64.Type}, {"NACECode", type text}, {"IndustryName", type text}})
 				in
 					Typed
+

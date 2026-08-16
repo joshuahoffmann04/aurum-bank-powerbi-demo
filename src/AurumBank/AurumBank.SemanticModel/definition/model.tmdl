@@ -6,8 +6,26 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-	annotation PBI_QueryOrder = ["bronze_Segments","bronze_Industries","bronze_Products","bronze_GLAccounts","bronze_Branches","bronze_Employees","bronze_Customers","bronze_Accounts","bronze_Transactions","bronze_LoanPortfolio","bronze_AuMSnapshots","bronze_GeneralLedger","bronze_RiskMetrics","silver_Segments","silver_Industries","silver_Products","silver_GLAccounts","silver_Branches","silver_Employees","silver_Customers","silver_Accounts","silver_Transactions","silver_LoanPortfolio","silver_AuMSnapshots","silver_GeneralLedger","silver_RiskMetrics","DimDate","DimSegment","DimIndustry","DimProduct","DimAccount","DimBranch","DimEmployee","DimCustomer","FactGL","FactTransactions","FactLoanPortfolio","FactAuM","FactRiskMetrics","_Measures"]
+annotation PBI_QueryOrder = ["bronze_Segments","bronze_Industries","bronze_Products","bronze_GLAccounts","bronze_Branches","bronze_Employees","bronze_Customers","bronze_Accounts","bronze_Transactions","bronze_LoanPortfolio","bronze_AuMSnapshots","bronze_GeneralLedger","bronze_RiskMetrics","silver_Segments","silver_Industries","silver_Products","silver_GLAccounts","silver_Branches","silver_Employees","silver_Customers","silver_Accounts","silver_Transactions","silver_LoanPortfolio","silver_AuMSnapshots","silver_GeneralLedger","silver_RiskMetrics","DimDate","DimSegment","DimIndustry","DimProduct","DimAccount","DimBranch","DimEmployee","DimCustomer","FactGL","FactTransactions","FactLoanPortfolio","FactAuM","FactRiskMetrics","_Measures","SourcePath","fnLoadSheet"]
 
-	annotation __PBI_TimeIntelligenceEnabled = 0
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-	annotation PBIDesktopVersion = 2.155.756.0
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimAccount
+ref table DimBranch
+ref table DimCustomer
+ref table DimDate
+ref table DimEmployee
+ref table DimIndustry
+ref table DimProduct
+ref table DimSegment
+ref table FactAuM
+ref table FactGL
+ref table FactLoanPortfolio
+ref table FactRiskMetrics
+ref table FactTransactions
+ref table _Measures
+
+ref cultureInfo de-DE
+
