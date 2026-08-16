@@ -1,4 +1,3 @@
-/// FactGL --> DimDate + DimAccount
 relationship FactGL_DimDate
 	fromColumn: FactGL.SnapshotDate
 	toColumn: DimDate.Date
@@ -7,7 +6,6 @@ relationship FactGL_DimAccount
 	fromColumn: FactGL.AccountKey
 	toColumn: DimAccount.AccountKey
 
-/// FactTransactions --> DimDate, DimCustomer, DimProduct, DimBranch
 relationship FactTx_DimDate
 	fromColumn: FactTransactions.Datum
 	toColumn: DimDate.Date
@@ -24,7 +22,6 @@ relationship FactTx_DimBranch
 	fromColumn: FactTransactions.BranchKey
 	toColumn: DimBranch.BranchKey
 
-/// FactLoanPortfolio --> DimDate, DimCustomer, DimProduct
 relationship FactLoan_DimDate
 	fromColumn: FactLoanPortfolio.SnapshotDate
 	toColumn: DimDate.Date
@@ -37,7 +34,6 @@ relationship FactLoan_DimProduct
 	fromColumn: FactLoanPortfolio.ProductKey
 	toColumn: DimProduct.ProductKey
 
-/// FactAuM --> DimDate, DimCustomer, DimEmployee
 relationship FactAuM_DimDate
 	fromColumn: FactAuM.SnapshotDate
 	toColumn: DimDate.Date
@@ -50,27 +46,22 @@ relationship FactAuM_DimEmployee
 	fromColumn: FactAuM.EmployeeKey
 	toColumn: DimEmployee.EmployeeKey
 
-/// FactRiskMetrics --> DimDate
 relationship FactRisk_DimDate
 	fromColumn: FactRiskMetrics.SnapshotDate
 	toColumn: DimDate.Date
 
-/// Dim-to-Dim: Customer --> Segment (many-to-one, single direction)
 relationship DimCustomer_DimSegment
 	fromColumn: DimCustomer.SegmentKey
 	toColumn: DimSegment.SegmentKey
 
-/// Dim-to-Dim: Customer --> Industry (many-to-one, single direction)
 relationship DimCustomer_DimIndustry
 	fromColumn: DimCustomer.IndustryKey
 	toColumn: DimIndustry.IndustryKey
 
-/// Dim-to-Dim: Customer --> Branch (many-to-one, single direction)
 relationship DimCustomer_DimBranch
 	fromColumn: DimCustomer.BranchKey
 	toColumn: DimBranch.BranchKey
 
-/// Dim-to-Dim: Employee --> Branch (many-to-one, single direction)
 relationship DimEmployee_DimBranch
 	fromColumn: DimEmployee.BranchKey
 	toColumn: DimBranch.BranchKey
