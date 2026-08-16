@@ -59,6 +59,7 @@ relationship DimCustomer_DimIndustry
 	toColumn: DimIndustry.IndustryKey
 
 relationship DimCustomer_DimBranch
+	isActive: false
 	fromColumn: DimCustomer.BranchKey
 	toColumn: DimBranch.BranchKey
 
