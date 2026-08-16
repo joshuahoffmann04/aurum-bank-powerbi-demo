@@ -3,7 +3,7 @@
   "name": "kpi-3-corp",
   "position": {
     "x": 1130,
-    "y": 100,
+    "y": 120,
     "z": 403,
     "height": 110,
     "width": 275,
@@ -35,6 +35,26 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryLabels": [
         {
           "properties": {

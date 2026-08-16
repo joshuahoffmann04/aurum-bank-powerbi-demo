@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "sidebar-badge-text",
   "position": {
-    "x": 40,
-    "y": 30,
+    "x": 90,
+    "y": 32,
     "z": 120,
     "height": 60,
     "width": 60,
@@ -22,7 +22,7 @@
                     "value": "AU",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold Semibold",
-                      "fontSize": "26pt",
+                      "fontSize": "24pt",
                       "color": "#1C1F26"
                     }
                   }

@@ -3,9 +3,9 @@
   "name": "table-transactions",
   "position": {
     "x": 260,
-    "y": 275,
+    "y": 315,
     "z": 600,
-    "height": 605,
+    "height": 565,
     "width": 1160,
     "tabOrder": 600
   },

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "sidebar-footer",
   "position": {
-    "x": 20,
-    "y": 830,
+    "x": 5,
+    "y": 810,
     "z": 150,
-    "height": 40,
-    "width": 200,
+    "height": 80,
+    "width": 230,
     "tabOrder": 150
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Stand 31.12.2025\n© Aurum Bank AG",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
+                      "fontSize": "10pt",
                       "color": "#8A8578"
                     }
                   }

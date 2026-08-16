@@ -3,7 +3,7 @@
   "name": "bar-region",
   "position": {
     "x": 1090,
-    "y": 215,
+    "y": 235,
     "z": 502,
     "height": 310,
     "width": 330,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Kreditvolumen Retail"
+                  "Property": "Kreditvolumen Retail aktuell"
                 }
               },
-              "queryRef": "_Measures.Kreditvolumen Retail",
-              "nativeQueryRef": "Kreditvolumen Retail",
+              "queryRef": "_Measures.Kreditvolumen Retail aktuell",
+              "nativeQueryRef": "Kreditvolumen Retail aktuell",
               "active": true
             }
           ]
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kreditvolumen nach Region'"
+                  "Value": "'Kreditvolumen (aktuell) nach Region'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Geografische Verteilung des Retail-Kreditvolumens.'"
+                  "Value": "'Geografische Verteilung des aktuellen Retail-Kreditvolumens zum Stichtag.'"
                 }
               }
             }

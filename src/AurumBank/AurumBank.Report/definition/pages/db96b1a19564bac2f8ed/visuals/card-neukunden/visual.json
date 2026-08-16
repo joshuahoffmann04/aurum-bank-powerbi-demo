@@ -3,7 +3,7 @@
   "name": "card-neukunden",
   "position": {
     "x": 1210,
-    "y": 685,
+    "y": 705,
     "z": 533,
     "height": 85,
     "width": 210,
@@ -35,6 +35,26 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryLabels": [
         {
           "properties": {

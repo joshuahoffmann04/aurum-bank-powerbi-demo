@@ -3,7 +3,7 @@
   "name": "bar-rating",
   "position": {
     "x": 850,
-    "y": 225,
+    "y": 245,
     "z": 501,
     "height": 310,
     "width": 570,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Firmenkredit-Exposure"
+                  "Property": "Firmenkredit-Exposure aktuell"
                 }
               },
-              "queryRef": "_Measures.Firmenkredit-Exposure",
-              "nativeQueryRef": "Firmenkredit-Exposure",
+              "queryRef": "_Measures.Firmenkredit-Exposure aktuell",
+              "nativeQueryRef": "Firmenkredit-Exposure aktuell",
               "active": true
             }
           ]
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exposure nach Rating-Klasse'"
+                  "Value": "'Aktuelles Exposure nach Rating-Klasse'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Verteilung des Kreditexposures auf Rating-Klassen von AAA bis CCC.'"
+                  "Value": "'Verteilung des Kreditexposures auf Rating-Klassen von AAA bis CCC (aktueller Stand).'"
                 }
               }
             }

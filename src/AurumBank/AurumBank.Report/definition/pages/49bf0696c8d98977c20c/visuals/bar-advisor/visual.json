@@ -3,7 +3,7 @@
   "name": "bar-advisor",
   "position": {
     "x": 260,
-    "y": 550,
+    "y": 570,
     "z": 510,
     "height": 210,
     "width": 700,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "AuM"
+                  "Property": "AuM je Monat"
                 }
               },
-              "queryRef": "_Measures.AuM",
-              "nativeQueryRef": "AuM",
+              "queryRef": "_Measures.AuM je Monat",
+              "nativeQueryRef": "AuM je Monat",
               "active": true
             }
           ]
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top-Berater nach AuM'"
+                  "Value": "'Top-Berater nach verwaltetem AuM'"
                 }
               }
             },

@@ -3,9 +3,9 @@
   "name": "sub-0-aktivekund",
   "position": {
     "x": 260,
-    "y": 210,
+    "y": 230,
     "z": 420,
-    "height": 70,
+    "height": 80,
     "width": 373,
     "tabOrder": 420
   },
@@ -35,6 +35,26 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryLabels": [
         {
           "properties": {
@@ -173,7 +193,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1C1F26'"
+                      "Value": "'#C9A961'"
                     }
                   }
                 }
@@ -198,7 +218,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#1C1F26'"
                     }
                   }
                 }

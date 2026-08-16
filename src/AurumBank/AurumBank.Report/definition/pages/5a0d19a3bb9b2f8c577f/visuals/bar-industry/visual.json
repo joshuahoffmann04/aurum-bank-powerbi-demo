@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
-  "name": "tree-industry",
+  "name": "bar-industry",
   "position": {
     "x": 260,
-    "y": 225,
+    "y": 245,
     "z": 500,
     "height": 310,
     "width": 580,
     "tabOrder": 500
   },
   "visual": {
-    "visualType": "treemap",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Firmenkredit-Exposure"
+                  "Property": "Firmenkredit-Exposure aktuell"
                 }
               },
-              "queryRef": "_Measures.Firmenkredit-Exposure",
-              "nativeQueryRef": "Firmenkredit-Exposure",
+              "queryRef": "_Measures.Firmenkredit-Exposure aktuell",
+              "nativeQueryRef": "Firmenkredit-Exposure aktuell",
               "active": true
             }
           ]
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exposure nach Branche'"
+                  "Value": "'Aktuelles Exposure nach Branche'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Treemap: Kreditexposure der Bank pro Branche. Größe entspricht dem Exposure-Betrag.'"
+                  "Value": "'Kreditexposure der Bank pro Branche zum Stichtag. Sortiert nach Höhe.'"
                 }
               }
             }

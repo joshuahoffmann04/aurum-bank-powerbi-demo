@@ -3,7 +3,7 @@
   "name": "line-neukunden",
   "position": {
     "x": 260,
-    "y": 540,
+    "y": 560,
     "z": 510,
     "height": 210,
     "width": 700,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Neukunden LTM"
+                  "Property": "Neukunden je Monat"
                 }
               },
-              "queryRef": "_Measures.Neukunden LTM",
-              "nativeQueryRef": "Neukunden LTM",
+              "queryRef": "_Measures.Neukunden je Monat",
+              "nativeQueryRef": "Neukunden je Monat",
               "active": true
             }
           ]
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Neukunden LTM Entwicklung'"
+                  "Value": "'Neukunden-Akquise pro Monat'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monatliche Entwicklung der Anzahl Neukunden über die letzten 12 Monate.'"
+                  "Value": "'Anzahl neuer Kunden, die pro Monat beigetreten sind. Zeigt Akquisitionsdynamik über die Zeit.'"
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "kpi-2-kredit",
   "position": {
     "x": 840,
-    "y": 100,
+    "y": 120,
     "z": 402,
     "height": 100,
     "width": 275,
@@ -35,6 +35,26 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryLabels": [
         {
           "properties": {

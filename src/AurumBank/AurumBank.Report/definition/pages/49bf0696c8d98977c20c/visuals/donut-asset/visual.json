@@ -3,7 +3,7 @@
   "name": "donut-asset",
   "position": {
     "x": 970,
-    "y": 225,
+    "y": 245,
     "z": 501,
     "height": 310,
     "width": 450,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "AuM"
+                  "Property": "AuM je Monat"
                 }
               },
-              "queryRef": "_Measures.AuM",
-              "nativeQueryRef": "AuM",
+              "queryRef": "_Measures.AuM je Monat",
+              "nativeQueryRef": "AuM je Monat",
               "active": true
             }
           ]

@@ -3,7 +3,7 @@
   "name": "mid-2-risk",
   "position": {
     "x": 840,
-    "y": 370,
+    "y": 390,
     "z": 412,
     "height": 90,
     "width": 275,
@@ -35,6 +35,26 @@
       }
     },
     "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "categoryLabels": [
         {
           "properties": {

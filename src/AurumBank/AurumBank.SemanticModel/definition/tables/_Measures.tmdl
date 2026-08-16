@@ -1,22 +1,30 @@
 table _Measures
 	lineageTag: b125bd0c-1f47-4609-8524-c607f95d7e67
 
-	measure Bilanzsumme = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "1000")
+	measure Bilanzsumme =
+			VAR latestDate = MAXX(ALL(FactGL), FactGL[SnapshotDate])
+			RETURN CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "1000", FactGL[SnapshotDate] = latestDate)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
 		lineageTag: 0881f097-7d1d-41b3-a3fd-c290d891c661
 
-	measure Eigenkapital = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "3000")
+	measure Eigenkapital =
+			VAR latestDate = MAXX(ALL(FactGL), FactGL[SnapshotDate])
+			RETURN CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "3000", FactGL[SnapshotDate] = latestDate)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
 		lineageTag: 7edb8c66-189e-450c-b411-96a9c9fddbd2
 
-	measure RWA = AVERAGE(FactRiskMetrics[RWA])
+	measure RWA =
+			VAR latestDate = MAXX(ALL(FactRiskMetrics), FactRiskMetrics[SnapshotDate])
+			RETURN CALCULATE(SUM(FactRiskMetrics[RWA]), FactRiskMetrics[SnapshotDate] = latestDate)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
 		lineageTag: bc34f120-90aa-4a8c-8d39-7c4abf6a89ea
 
-	measure Kundeneinlagen = CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "2100")
+	measure Kundeneinlagen =
+			VAR latestDate = MAXX(ALL(FactGL), FactGL[SnapshotDate])
+			RETURN CALCULATE(SUM(FactGL[Betrag]), DimAccount[Kontocode] = "2100", FactGL[SnapshotDate] = latestDate)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 01 Base
 		lineageTag: 3fdb59cd-657c-42ba-9329-c27d2e43cb48
@@ -270,6 +278,60 @@ table _Measures
 		formatString: +0.00%;-0.00%;0.00%
 		displayFolder: 06 Risk
 		lineageTag: 11111111-2222-3333-4444-555555555512
+
+	/// Context-aware Trend-Measures — react to date filter context
+
+	measure 'Neukunden je Monat' =
+			CALCULATE(
+				DISTINCTCOUNT(DimCustomer[CustomerKey]),
+				TREATAS(VALUES(DimDate[Date]), DimCustomer[Beitrittsdatum])
+			)
+		formatString: #.##0
+		displayFolder: 07 Time Intelligence
+		lineageTag: 22222222-3333-4444-5555-666666666601
+
+	measure 'AuM je Monat' = SUM(FactAuM[AuM])
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 05 Wealth
+		lineageTag: 22222222-3333-4444-5555-666666666602
+
+	measure 'Kreditvolumen Retail aktuell' =
+			VAR latestDate = MAXX(ALL(FactLoanPortfolio), FactLoanPortfolio[SnapshotDate])
+			RETURN CALCULATE(
+				SUM(FactLoanPortfolio[Restschuld]),
+				FactLoanPortfolio[SegmentKey] = "RET",
+				FactLoanPortfolio[SnapshotDate] = latestDate
+			)
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 03 Retail
+		lineageTag: 22222222-3333-4444-5555-666666666603
+
+	measure 'Firmenkredit-Exposure aktuell' =
+			VAR latestDate = MAXX(ALL(FactLoanPortfolio), FactLoanPortfolio[SnapshotDate])
+			RETURN CALCULATE(
+				SUM(FactLoanPortfolio[Restschuld]),
+				FactLoanPortfolio[SegmentKey] = "COR",
+				FactLoanPortfolio[SnapshotDate] = latestDate
+			)
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 04 Corporate
+		lineageTag: 22222222-3333-4444-5555-666666666604
+
+	measure 'NPL-Quote aktuell' =
+			VAR latestDate = MAXX(ALL(FactLoanPortfolio), FactLoanPortfolio[SnapshotDate])
+			VAR nplExposure = CALCULATE(
+				SUM(FactLoanPortfolio[Restschuld]),
+				FactLoanPortfolio[IstNPL] = TRUE(),
+				FactLoanPortfolio[SnapshotDate] = latestDate
+			)
+			VAR totalExposure = CALCULATE(
+				SUM(FactLoanPortfolio[Restschuld]),
+				FactLoanPortfolio[SnapshotDate] = latestDate
+			)
+			RETURN DIVIDE(nplExposure, totalExposure)
+		formatString: 0.00%
+		displayFolder: 04 Corporate
+		lineageTag: 22222222-3333-4444-5555-666666666605
 
 	column Dummy
 		dataType: string

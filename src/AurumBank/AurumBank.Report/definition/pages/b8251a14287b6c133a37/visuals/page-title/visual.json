@@ -3,10 +3,10 @@
   "name": "page-title",
   "position": {
     "x": 260,
-    "y": 20,
+    "y": 12,
     "z": 300,
-    "height": 40,
-    "width": 900,
+    "height": 65,
+    "width": 1000,
     "tabOrder": 300
   },
   "visual": {

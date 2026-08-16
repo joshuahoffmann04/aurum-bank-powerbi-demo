@@ -244,12 +244,13 @@ def _query_column(entity, prop):
 
 
 def card(name, x, y, w, h, z, measure, entity="_Measures", title=None, subtitle=None,
-         display_units=0, precision=None, tab_order=2000, title_bg=None,
+         display_units=0, precision=1, tab_order=2000, title_bg=None,
          title_color=None, alt_text=None):
-    """KPI card with optional subtitle band and description."""
-    labels_props = {}
-    if display_units:
-        labels_props["labelDisplayUnits"] = lit_dbl(display_units)
+    """KPI card with optional subtitle band and description.
+
+    Default precision=1 for consistent formatting (0 or 1 decimal, never 3).
+    """
+    labels_props = {"labelDisplayUnits": lit_dbl(display_units)}
     if precision is not None:
         labels_props["labelPrecision"] = lit_dbl(precision)
 
@@ -265,7 +266,7 @@ def card(name, x, y, w, h, z, measure, entity="_Measures", title=None, subtitle=
                 }
             },
             "objects": {
-                "labels": [{"properties": labels_props}] if labels_props else [],
+                "labels": [{"properties": labels_props}],
                 "categoryLabels": [{"properties": {"show": lit_bool(False)}}],
                 "wordWrap": [{"properties": {"show": lit_bool(False)}}],
             },
@@ -280,9 +281,6 @@ def card(name, x, y, w, h, z, measure, entity="_Measures", title=None, subtitle=
             }
         }
     }
-    # Remove empty labels
-    if not labels_props:
-        del visual["visual"]["objects"]["labels"]
     if alt_text:
         visual["visual"]["objects"]["general"] = [{
             "properties": {"altText": lit_str(alt_text)}
@@ -411,8 +409,10 @@ def gauge(name, x, y, w, h, z, entity, measure, title_text, alt_text=None, tab_o
     return v
 
 
-def slicer_col(name, x, y, w, h, z, entity, column, mode="Dropdown", tab_order=500):
-    return {
+def slicer_col(name, x, y, w, h, z, entity, column, mode="Dropdown", title_text=None,
+               tab_order=500):
+    """Slicer with optional visible title so it's clear what's being filtered."""
+    v = {
         "$schema": VC_SCHEMA,
         "name": name,
         "position": {"x": x, "y": y, "z": z, "height": h, "width": w, "tabOrder": tab_order},
@@ -424,10 +424,19 @@ def slicer_col(name, x, y, w, h, z, entity, column, mode="Dropdown", tab_order=5
             "objects": {
                 "data": [{"properties": {"mode": lit_str(mode)}}],
                 "header": [{"properties": {"show": lit_bool(False)}}],
+                "items": [{"properties": {
+                    "fontSize": lit_dbl(11),
+                    "verticalAlignment": lit_str("middle"),
+                }}],
             },
-            "visualContainerObjects": container_bg_border(),
+            "visualContainerObjects": {
+                **container_bg_border(),
+            },
         }
     }
+    if title_text:
+        v["visual"]["visualContainerObjects"]["title"] = title_obj(title_text, size=10)
+    return v
 
 
 def table_visual(name, x, y, w, h, z, columns, title_text, alt_text=None, tab_order=4000):
@@ -511,10 +520,9 @@ def waterfall(name, x, y, w, h, z, cat_entity, cat_prop, val_entity, val_measure
 
 def treemap(name, x, y, w, h, z, cat_entity, cat_prop, val_entity, val_measure,
             title_text, alt_text=None, tab_order=3000):
-    v = donut(name, x, y, w, h, z, cat_entity, cat_prop, val_entity, val_measure,
-              title_text, alt_text, tab_order)
-    v["visual"]["visualType"] = "treemap"
-    return v
+    """Treemap fallback: uses barChart because treemap visualType is unstable in PBIR-Enhanced."""
+    return bar_chart(name, x, y, w, h, z, cat_entity, cat_prop, val_entity, val_measure,
+                     title_text, alt_text, tab_order)
 
 
 # ============= Sidebar (shared on every page) =============
@@ -524,26 +532,26 @@ def build_sidebar(active_page_key, all_page_hashes):
     # Sidebar background
     visuals.append(("sidebar-bg", shape_rect("sidebar-bg", 0, 0, 240, 900, 100,
                                              PALETTE["primary"], tab_order=100)))
-    # Aurum badge (gold rounded square with "AU")
-    visuals.append(("sidebar-badge-bg", shape_rect("sidebar-badge-bg", 40, 30, 60, 60, 110,
+    # Aurum badge (gold rounded square with "AU"), larger and better positioned
+    visuals.append(("sidebar-badge-bg", shape_rect("sidebar-badge-bg", 90, 30, 60, 60, 110,
                                                     PALETTE["secondary"], tab_order=110)))
-    visuals.append(("sidebar-badge-text", textbox("sidebar-badge-text", 40, 30, 60, 60, 120,
-                                                   "AU", 26, PALETTE["primary"], "Segoe UI Semibold",
+    visuals.append(("sidebar-badge-text", textbox("sidebar-badge-text", 90, 32, 60, 60, 120,
+                                                   "AU", 24, PALETTE["primary"], "Segoe UI Semibold",
                                                    align="center", tab_order=120, bold=True)))
-    # Aurum wordmark below badge
-    visuals.append(("sidebar-brand", textbox("sidebar-brand", 20, 100, 200, 26, 130,
-                                              "AURUM BANK", 12, "#FFFFFF", "Segoe UI Semibold",
+    # Aurum wordmark below badge — extra tall box so ascenders/descenders don't clip
+    visuals.append(("sidebar-brand", textbox("sidebar-brand", 5, 100, 230, 42, 130,
+                                              "AURUM BANK", 14, "#FFFFFF", "Segoe UI Semibold",
                                               align="center", tab_order=130)))
-    visuals.append(("sidebar-tagline", textbox("sidebar-tagline", 20, 128, 200, 18, 131,
-                                                "Executive Report", 9, PALETTE["neutral"],
+    visuals.append(("sidebar-tagline", textbox("sidebar-tagline", 5, 148, 230, 32, 131,
+                                                "Executive Report", 10, PALETTE["neutral"],
                                                 align="center", tab_order=131)))
     # Divider line
-    visuals.append(("sidebar-divider", shape_rect("sidebar-divider", 20, 160, 200, 1, 140,
+    visuals.append(("sidebar-divider", shape_rect("sidebar-divider", 20, 190, 200, 1, 140,
                                                    PALETTE["neutral"], tab_order=140)))
 
-    # 7 nav buttons at y=180, 234, 288, 342, 396, 450, 504 (54px height each, 40px gap)
-    button_y_start = 180
-    button_h = 44
+    # 7 nav buttons — start at y=210
+    button_y_start = 210
+    button_h = 48
     button_gap = 6
     for i, (key, label) in enumerate(NAV_LABELS):
         y = button_y_start + i * (button_h + button_gap)
@@ -558,9 +566,9 @@ def build_sidebar(active_page_key, all_page_hashes):
                                    label, all_page_hashes[key], active,
                                    tab_order=210 + i * 2 + 1)))
 
-    # Footer
-    visuals.append(("sidebar-footer", textbox("sidebar-footer", 20, 830, 200, 40, 150,
-                                               "Stand 31.12.2025\n© Aurum Bank AG", 8,
+    # Footer with room for two lines at 10pt
+    visuals.append(("sidebar-footer", textbox("sidebar-footer", 5, 810, 230, 80, 150,
+                                               "Stand 31.12.2025\n© Aurum Bank AG", 10,
                                                PALETTE["neutral"], align="center", tab_order=150)))
     return visuals
 
@@ -568,12 +576,12 @@ def build_sidebar(active_page_key, all_page_hashes):
 # ============= Page header (shared on every page) =============
 def build_page_header(page_title, subtitle):
     visuals = []
-    # Header title
-    visuals.append(("page-title", textbox("page-title", 260, 20, 900, 40, 300,
+    # Header title — very tall box so ascenders (F, E, l, K) don't clip at top
+    visuals.append(("page-title", textbox("page-title", 260, 12, 1000, 65, 300,
                                            page_title, 22, PALETTE["primary"],
                                            "Segoe UI Light", tab_order=300)))
     # Header subtitle
-    visuals.append(("page-subtitle", textbox("page-subtitle", 260, 62, 900, 20, 301,
+    visuals.append(("page-subtitle", textbox("page-subtitle", 260, 80, 1000, 30, 301,
                                               subtitle, 10, PALETTE["neutral"], tab_order=301)))
     return visuals
 
@@ -588,7 +596,7 @@ def build_overview(hashes):
 
     # KPI row — 6 cards, y=100, w=180, h=100, gap 10
     kpi_x = 260
-    kpi_y = 100
+    kpi_y = 120
     kpi_w = 180
     kpi_h = 100
     kpi_gap = 12
@@ -606,7 +614,7 @@ def build_overview(hashes):
                   card(f"kpi-{short.lower()}", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
                        title=measure, tab_order=400 + i, alt_text=alt)))
 
-    # Sub-KPI row — 3 cards
+    # Sub-KPI row — 3 cards (same dark title bar as main KPIs for consistency)
     sub_y = kpi_y + kpi_h + 10
     sub_cards = [
         ("Aktive Kunden", "Aktive Kunden", "Anzahl derzeit aktiver Kundenbeziehungen."),
@@ -617,9 +625,8 @@ def build_overview(hashes):
     for i, (short, measure, alt) in enumerate(sub_cards):
         x = kpi_x + i * (sub_w + 10)
         v.append((f"sub-{short.lower().replace(' ', '-').replace('ø', 'avg')}",
-                  card(f"sub-{i}-{measure.lower().replace(' ', '')[:10]}", x, sub_y, sub_w, 70, 420 + i,
-                       measure, title=measure, title_bg="#FFFFFF",
-                       title_color=PALETTE["primary"], tab_order=420 + i, alt_text=alt)))
+                  card(f"sub-{i}-{measure.lower().replace(' ', '')[:10]}", x, sub_y, sub_w, 80, 420 + i,
+                       measure, title=measure, tab_order=420 + i, alt_text=alt)))
 
     # Main charts row
     chart_y = sub_y + 70 + 15
@@ -643,12 +650,12 @@ def build_overview(hashes):
     # Bottom row
     bot_y = chart_y + chart_h + 15
     bot_h = 180
-    # Bar: Kunden nach Region
+    # Bar: Kreditvolumen aktuell nach Region (aktueller Snapshot, damit Regionen unterschieden werden)
     v.append(("bar-region",
               bar_chart("bar-region", 260, bot_y, 720, bot_h, 520,
-                        "DimBranch", "Region", "_Measures", "Aktive Kunden",
-                        "Aktive Kunden nach Bundesland",
-                        alt_text="Anzahl aktiver Kunden pro Bundesland. Ermöglicht Identifikation starker und schwacher Regionen.",
+                        "DimBranch", "Region", "_Measures", "Kreditvolumen Retail aktuell",
+                        "Kreditvolumen Retail (aktuell) nach Bundesland",
+                        alt_text="Aktueller Retail-Kreditbestand pro Bundesland zum Stichtag 31.12.2025. Zeigt regionale Marktanteile.",
                         tab_order=520)))
     # Two stacked mini cards
     v.append(("card-tx-brutto",
@@ -677,7 +684,7 @@ def build_guv(hashes):
                                 "Ergebnisrechnung und Kostenstruktur — kumuliert über den gewählten Zeitraum"))
 
     # 4 KPI cards top
-    kpi_y = 100
+    kpi_y = 120
     kpi_w = 275
     kpi_h = 110
     kpis = [
@@ -739,7 +746,7 @@ def build_retail(hashes):
                                 "Privatkundengeschäft — Bestand, Neukundenakquise und Kontoumsätze"))
 
     # KPI row 4 cards
-    kpi_y = 100
+    kpi_y = 120
     kpi_w = 275
     kpi_h = 100
     kpis = [
@@ -772,9 +779,9 @@ def build_retail(hashes):
                     tab_order=501)))
     v.append(("bar-region",
               bar_chart("bar-region", 1090, mid_y, 330, mid_h, 502,
-                        "DimBranch", "Region", "_Measures", "Kreditvolumen Retail",
-                        "Kreditvolumen nach Region",
-                        alt_text="Geografische Verteilung des Retail-Kreditvolumens.",
+                        "DimBranch", "Region", "_Measures", "Kreditvolumen Retail aktuell",
+                        "Kreditvolumen (aktuell) nach Region",
+                        alt_text="Geografische Verteilung des aktuellen Retail-Kreditvolumens zum Stichtag.",
                         tab_order=502)))
 
     # Bottom row
@@ -782,9 +789,9 @@ def build_retail(hashes):
     bot_h = 210
     v.append(("line-neukunden",
               line_chart("line-neukunden", 260, bot_y, 700, bot_h, 510,
-                         "DimDate", "JahrMonat", [("_Measures", "Neukunden LTM")],
-                         "Neukunden LTM Entwicklung",
-                         alt_text="Monatliche Entwicklung der Anzahl Neukunden über die letzten 12 Monate.",
+                         "DimDate", "JahrMonat", [("_Measures", "Neukunden je Monat")],
+                         "Neukunden-Akquise pro Monat",
+                         alt_text="Anzahl neuer Kunden, die pro Monat beigetreten sind. Zeigt Akquisitionsdynamik über die Zeit.",
                          tab_order=510)))
     v.append(("line-tx-count",
               line_chart("line-tx-count", 970, bot_y, 450, bot_h, 511,
@@ -802,7 +809,7 @@ def build_corporate(hashes):
                                 "Firmenkundengeschäft, Kreditportfolio und Ausfallrisiko"))
 
     # KPI row
-    kpi_y = 100
+    kpi_y = 120
     kpi_w = 275
     kpi_h = 110
     kpis = [
@@ -817,20 +824,20 @@ def build_corporate(hashes):
                   card(f"kpi-{i}-corp", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
                        title=short, tab_order=400 + i, alt_text=alt)))
 
-    # Middle: industry treemap + rating bar
+    # Middle: industry bar + rating bar (both use latest snapshot so values are correct)
     mid_y = kpi_y + kpi_h + 15
     mid_h = 310
-    v.append(("tree-industry",
-              treemap("tree-industry", 260, mid_y, 580, mid_h, 500,
-                      "DimIndustry", "Branche", "_Measures", "Firmenkredit-Exposure",
-                      "Exposure nach Branche",
-                      alt_text="Treemap: Kreditexposure der Bank pro Branche. Größe entspricht dem Exposure-Betrag.",
-                      tab_order=500)))
+    v.append(("bar-industry",
+              bar_chart("bar-industry", 260, mid_y, 580, mid_h, 500,
+                        "DimIndustry", "Branche", "_Measures", "Firmenkredit-Exposure aktuell",
+                        "Aktuelles Exposure nach Branche",
+                        alt_text="Kreditexposure der Bank pro Branche zum Stichtag. Sortiert nach Höhe.",
+                        tab_order=500)))
     v.append(("bar-rating",
               bar_chart("bar-rating", 850, mid_y, 570, mid_h, 501,
-                        "FactLoanPortfolio", "Rating", "_Measures", "Firmenkredit-Exposure",
-                        "Exposure nach Rating-Klasse",
-                        alt_text="Verteilung des Kreditexposures auf Rating-Klassen von AAA bis CCC.",
+                        "FactLoanPortfolio", "Rating", "_Measures", "Firmenkredit-Exposure aktuell",
+                        "Aktuelles Exposure nach Rating-Klasse",
+                        alt_text="Verteilung des Kreditexposures auf Rating-Klassen von AAA bis CCC (aktueller Stand).",
                         tab_order=501)))
 
     # Bottom: NPL trend + exposure trend + KPI stack
@@ -866,7 +873,7 @@ def build_wealth(hashes):
                                 "Vermögensverwaltung, Assets under Management und Berater-Performance"))
 
     # KPI row
-    kpi_y = 100
+    kpi_y = 120
     kpi_w = 275
     kpi_h = 110
     kpis = [
@@ -881,18 +888,18 @@ def build_wealth(hashes):
                   card(f"kpi-{i}-wea", x, kpi_y, kpi_w, kpi_h, 400 + i, measure,
                        title=short, tab_order=400 + i, alt_text=alt)))
 
-    # Middle: AuM trend + asset allocation
+    # Middle: AuM trend + asset allocation (trends use "je Monat", donut uses "je Monat" filtered latest)
     mid_y = kpi_y + kpi_h + 15
     mid_h = 310
     v.append(("area-aum",
               area_chart("area-aum", 260, mid_y, 700, mid_h, 500,
-                         "DimDate", "JahrMonat", [("_Measures", "AuM")],
+                         "DimDate", "JahrMonat", [("_Measures", "AuM je Monat")],
                          "AuM-Entwicklung",
                          alt_text="Monatliche AuM-Entwicklung. Zeigt Markt-Drawdown 2022 und Recovery 2024/2025.",
                          tab_order=500)))
     v.append(("donut-asset",
               donut("donut-asset", 970, mid_y, 450, mid_h, 501,
-                    "FactAuM", "Anlageklasse", "_Measures", "AuM",
+                    "FactAuM", "Anlageklasse", "_Measures", "AuM je Monat",
                     "AuM nach Anlageklasse",
                     alt_text="Verteilung der Assets auf Anlageklassen (Aktien, Anleihen, Fonds, Cash, Alternativ).",
                     tab_order=501)))
@@ -902,8 +909,8 @@ def build_wealth(hashes):
     bot_h = 210
     v.append(("bar-advisor",
               bar_chart("bar-advisor", 260, bot_y, 700, bot_h, 510,
-                        "DimEmployee", "Mitarbeiter", "_Measures", "AuM",
-                        "Top-Berater nach AuM",
+                        "DimEmployee", "Mitarbeiter", "_Measures", "AuM je Monat",
+                        "Top-Berater nach verwaltetem AuM",
                         alt_text="Ranking der Vermögensberater nach verwaltetem AuM. Absteigend sortiert.",
                         tab_order=510)))
     v.append(("waterfall-inflow",
@@ -922,7 +929,7 @@ def build_risiko(hashes):
                                 "Basel-III-Kennzahlen und aufsichtsrechtliche Risikomessung"))
 
     # 3 Gauges top
-    gauge_y = 100
+    gauge_y = 120
     gauge_w = 385
     gauge_h = 260
     for i, (name, measure, alt) in enumerate([
@@ -978,7 +985,7 @@ def build_details(hashes):
                                 "Einzelvorgänge — Filterung nach Segment, Jahr, Kanal, Produkt"))
 
     # KPI row
-    kpi_y = 100
+    kpi_y = 120
     kpi_w = 275
     kpi_h = 100
     v.append(("card-vol-brutto",
@@ -998,22 +1005,22 @@ def build_details(hashes):
                    title="Digital-Anteil", tab_order=403,
                    alt_text="Anteil digitaler Kanäle in der aktuellen Selektion.")))
 
-    # Slicers
+    # Slicers with visible titles (taller so dropdowns don't clip)
     sl_y = kpi_y + kpi_h + 15
-    sl_h = 45
+    sl_h = 65
     slicers = [
-        ("segment", "DimSegment", "Segment"),
-        ("year", "DimDate", "Jahr"),
-        ("channel", "FactTransactions", "Kanal"),
-        ("product", "DimProduct", "Produktkategorie"),
+        ("segment", "DimSegment", "Segment", "Segment filtern"),
+        ("year", "DimDate", "Jahr", "Jahr filtern"),
+        ("channel", "FactTransactions", "Kanal", "Kanal filtern"),
+        ("product", "DimProduct", "Produktkategorie", "Produkt filtern"),
     ]
     sl_w = (kpi_w + 15) * 4 - 15
     sl_each = sl_w // 4
-    for i, (name, entity, prop) in enumerate(slicers):
+    for i, (name, entity, prop, title) in enumerate(slicers):
         x = 260 + i * (sl_each + 3)
         v.append((f"slicer-{name}",
                   slicer_col(f"slicer-{name}", x, sl_y, sl_each, sl_h, 500 + i,
-                             entity, prop, tab_order=500 + i)))
+                             entity, prop, title_text=title, tab_order=500 + i)))
 
     # Table
     table_y = sl_y + sl_h + 15

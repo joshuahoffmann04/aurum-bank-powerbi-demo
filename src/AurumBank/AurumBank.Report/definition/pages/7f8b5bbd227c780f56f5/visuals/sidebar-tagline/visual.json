@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "sidebar-tagline",
   "position": {
-    "x": 20,
-    "y": 128,
+    "x": 5,
+    "y": 148,
     "z": 131,
-    "height": 18,
-    "width": 200,
+    "height": 32,
+    "width": 230,
     "tabOrder": 131
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Executive Report",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "10pt",
                       "color": "#8A8578"
                     }
                   }

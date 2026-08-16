@@ -3,7 +3,7 @@
   "name": "bar-region",
   "position": {
     "x": 260,
-    "y": 590,
+    "y": 610,
     "z": 520,
     "height": 180,
     "width": 720,
@@ -42,11 +42,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Aktive Kunden"
+                  "Property": "Kreditvolumen Retail aktuell"
                 }
               },
-              "queryRef": "_Measures.Aktive Kunden",
-              "nativeQueryRef": "Aktive Kunden",
+              "queryRef": "_Measures.Kreditvolumen Retail aktuell",
+              "nativeQueryRef": "Kreditvolumen Retail aktuell",
               "active": true
             }
           ]
@@ -142,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aktive Kunden nach Bundesland'"
+                  "Value": "'Kreditvolumen Retail (aktuell) nach Bundesland'"
                 }
               }
             },
@@ -182,7 +182,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anzahl aktiver Kunden pro Bundesland. Ermöglicht Identifikation starker und schwacher Regionen.'"
+                  "Value": "'Aktueller Retail-Kreditbestand pro Bundesland zum Stichtag 31.12.2025. Zeigt regionale Marktanteile.'"
                 }
               }
             }

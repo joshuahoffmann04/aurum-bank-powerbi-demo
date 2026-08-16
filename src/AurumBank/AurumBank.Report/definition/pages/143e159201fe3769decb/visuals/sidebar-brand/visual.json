@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "sidebar-brand",
   "position": {
-    "x": 20,
+    "x": 5,
     "y": 100,
     "z": 130,
-    "height": 26,
-    "width": 200,
+    "height": 42,
+    "width": 230,
     "tabOrder": 130
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "AURUM BANK",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
+                      "fontSize": "14pt",
                       "color": "#FFFFFF"
                     }
                   }
