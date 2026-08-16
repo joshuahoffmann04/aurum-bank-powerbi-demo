@@ -1,0 +1,134 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "sunburst_allocation",
+  "position": {
+    "x": 860,
+    "y": 240,
+    "z": 400,
+    "height": 320,
+    "width": 556
+  },
+  "visual": {
+    "visualType": "pieChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSegment"
+                    }
+                  },
+                  "Property": "Segment"
+                }
+              }
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactAuM"
+                    }
+                  },
+                  "Property": "Anlageklasse"
+                }
+              }
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "AuM"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Asset-Allocation nach Segment & Anlageklasse'"
+                }
+              }
+            },
+            "fontSize": 12
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "fontSize": 9
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": "#C9A961"
+              }
+            }
+          },
+          "selector": {
+            "id": 0
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": "#2E5C6E"
+              }
+            }
+          },
+          "selector": {
+            "id": 1
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": "#7A9B76"
+              }
+            }
+          },
+          "selector": {
+            "id": 2
+          }
+        }
+      ]
+    }
+  }
+}
