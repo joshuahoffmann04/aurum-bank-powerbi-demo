@@ -279,8 +279,6 @@ table _Measures
 		displayFolder: 06 Risk
 		lineageTag: 11111111-2222-3333-4444-555555555512
 
-	/// Context-aware Trend-Measures — react to date filter context
-
 	measure 'Neukunden je Monat' =
 			CALCULATE(
 				DISTINCTCOUNT(DimCustomer[CustomerKey]),
