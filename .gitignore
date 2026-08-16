@@ -1,19 +1,26 @@
 # Python
 __pycache__/
 *.pyc
+*.pyo
 .pytest_cache/
 .venv/
 venv/
+.mypy_cache/
+.ruff_cache/
 
-# Power BI
+# Power BI Desktop machine-specific cache & state
 *.pbix
 .pbi/
 localSettings.json
 *.tmp
 
+# Superpowers SDD workspace (short-lived task briefs, review packages)
+.superpowers/
+
 # OS
 Thumbs.db
 .DS_Store
+*.lnk
 
 # IDE
 .vscode/
