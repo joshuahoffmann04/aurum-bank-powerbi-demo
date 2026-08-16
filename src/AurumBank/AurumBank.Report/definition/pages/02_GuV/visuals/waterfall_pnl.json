@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "waterfall_pnl",
+  "position": {
+    "x": 260,
+    "y": 110,
+    "z": 400,
+    "height": 380,
+    "width": 760
+  },
+  "visual": {
+    "visualType": "waterfallChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAccount"
+                    }
+                  },
+                  "Property": "Kontobezeichnung"
+                }
+              }
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ergebnis vor Steuern"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GuV-Wasserfall (LTM)'"
+                }
+              }
+            },
+            "fontSize": 12
+          }
+        }
+      ],
+      "sentimentColors": [
+        {
+          "properties": {
+            "increaseFill": {
+              "solid": {
+                "color": "#7A9B76"
+              }
+            },
+            "decreaseFill": {
+              "solid": {
+                "color": "#B85450"
+              }
+            },
+            "totalFill": {
+              "solid": {
+                "color": "#C9A961"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
