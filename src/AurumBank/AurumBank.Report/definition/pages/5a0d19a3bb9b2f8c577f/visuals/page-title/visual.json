@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "page-title",
+  "position": {
+    "x": 260,
+    "y": 20,
+    "z": 300,
+    "height": 40,
+    "width": 900,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Corporate Banking",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Light",
+                      "fontSize": "22pt",
+                      "color": "#1C1F26"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

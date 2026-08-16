@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "table-transactions",
   "position": {
-    "x": 20,
-    "y": 270,
-    "z": 500,
-    "height": 610,
-    "width": 1400,
-    "tabOrder": 500
+    "x": 260,
+    "y": 275,
+    "z": 600,
+    "height": 605,
+    "width": 1160,
+    "tabOrder": 600
   },
   "visual": {
     "visualType": "tableEx",
@@ -43,6 +43,21 @@
               },
               "queryRef": "DimCustomer.Kunde",
               "nativeQueryRef": "Kunde",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSegment"
+                    }
+                  },
+                  "Property": "Segment"
+                }
+              },
+              "queryRef": "DimSegment.Segment",
+              "nativeQueryRef": "Segment",
               "active": true
             },
             {
@@ -107,17 +122,17 @@
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures"
+                      "Entity": "FactTransactions"
                     }
                   },
-                  "Property": "Transaktionsvolumen"
+                  "Property": "Betrag"
                 }
               },
-              "queryRef": "_Measures.Transaktionsvolumen",
-              "nativeQueryRef": "Transaktionsvolumen",
+              "queryRef": "FactTransactions.Betrag",
+              "nativeQueryRef": "Betrag",
               "active": true
             }
           ]
@@ -125,44 +140,6 @@
       }
     },
     "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Transaktionsdetails'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1C1F26'"
-                    }
-                  }
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "background": [
         {
           "properties": {
@@ -219,6 +196,79 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Transaktionsdetails (Live, gefiltert)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1C1F26'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detailtabelle aller Transaktionen — reagiert auf alle Slicer oben und auf Drillthrough-Kontext von anderen Seiten.'"
                 }
               }
             }

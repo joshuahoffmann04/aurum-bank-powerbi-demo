@@ -68,11 +68,11 @@ table _Measures
 		lineageTag: 81ba5f50-6113-4770-8e55-c82c79813ca5
 
 	measure 'Neukunden LTM' =
-			VAR lastDay = MAX(DimDate[Date])
-			VAR firstDay = EDATE(lastDay, -12) + 1
+			VAR asOfDate = DATE(2025, 12, 31)
+			VAR firstDay = EDATE(asOfDate, -12) + 1
 			RETURN CALCULATE(
 				DISTINCTCOUNT(DimCustomer[CustomerKey]),
-				DimCustomer[Beitrittsdatum] >= firstDay && DimCustomer[Beitrittsdatum] <= lastDay
+				DimCustomer[Beitrittsdatum] >= firstDay && DimCustomer[Beitrittsdatum] <= asOfDate
 			)
 		formatString: #.##0
 		displayFolder: 03 Retail
@@ -122,7 +122,9 @@ table _Measures
 		displayFolder: 04 Corporate
 		lineageTag: b91cb5de-897f-4dc7-8110-8aa46d192531
 
-	measure AuM = AVERAGEX(VALUES(DimDate[Date]), CALCULATE(SUM(FactAuM[AuM])))
+	measure AuM =
+			VAR latestDate = MAXX(ALL(FactAuM), FactAuM[SnapshotDate])
+			RETURN CALCULATE(SUM(FactAuM[AuM]), FactAuM[SnapshotDate] = latestDate)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 05 Wealth
 		lineageTag: b95968c5-2795-4c65-9c8a-ed3799c0d559
@@ -132,7 +134,13 @@ table _Measures
 		displayFolder: 05 Wealth
 		lineageTag: e1b7cb07-8c76-403a-92e4-58a535a86c8a
 
-	measure 'AuM YTD' = TOTALYTD([AuM], DimDate[Date])
+	measure 'AuM YTD-Zufluss' =
+			VAR asOfDate = DATE(2025, 12, 31)
+			VAR yearStart = DATE(YEAR(asOfDate), 1, 1)
+			RETURN CALCULATE(
+				SUM(FactAuM[NettoZufluss]),
+				FactAuM[SnapshotDate] >= yearStart && FactAuM[SnapshotDate] <= asOfDate
+			)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 05 Wealth
 		lineageTag: 0b2ed572-9e56-4df0-8a96-ac1810ea8760
@@ -173,21 +181,95 @@ table _Measures
 		displayFolder: 07 Time Intelligence
 		lineageTag: c9877947-e367-4817-a51f-17026db089ff
 
-	measure 'Ergebnis YTD' = TOTALYTD([Ergebnis vor Steuern], DimDate[Date])
+	measure 'Ergebnis YTD' =
+			VAR asOfDate = DATE(2025, 12, 31)
+			RETURN CALCULATE([Ergebnis vor Steuern], DimDate[Jahr] = YEAR(asOfDate))
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 07 Time Intelligence
 		lineageTag: e3ed0222-663c-4279-ba88-4bc34008fb32
 
-	measure 'Kreditvolumen LTM' =
-			VAR lastDay = MAX(DimDate[Date])
-			VAR firstDay = EDATE(lastDay, -12) + 1
-			RETURN CALCULATE(
-				SUM(FactLoanPortfolio[Restschuld]),
-				DimDate[Date] >= firstDay && DimDate[Date] <= lastDay
-			)
+	measure 'Kreditvolumen aktuell' =
+			VAR latestDate = MAXX(ALL(FactLoanPortfolio), FactLoanPortfolio[SnapshotDate])
+			RETURN CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[SnapshotDate] = latestDate)
 		formatString: #.##0 €;-#.##0 €;–
 		displayFolder: 07 Time Intelligence
 		lineageTag: 2f696c2a-5ea8-4d96-b00c-96ada4eb77f1
+
+	measure 'Transaktionsvolumen brutto' = SUMX(FactTransactions, ABS(FactTransactions[Betrag]))
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 03 Retail
+		lineageTag: 11111111-2222-3333-4444-555555555501
+
+	measure 'Digital-Anteil' =
+			VAR digitalCount = CALCULATE([Anzahl Transaktionen], FactTransactions[Kanal] IN {"Online", "App"})
+			RETURN DIVIDE(digitalCount, [Anzahl Transaktionen])
+		formatString: 0.0%
+		displayFolder: 03 Retail
+		lineageTag: 11111111-2222-3333-4444-555555555502
+
+	measure 'Ø Transaktion' =
+			DIVIDE([Transaktionsvolumen brutto], [Anzahl Transaktionen])
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 03 Retail
+		lineageTag: 11111111-2222-3333-4444-555555555503
+
+	measure 'Aktive Filialen' = DISTINCTCOUNT(DimBranch[BranchKey])
+		formatString: 0
+		displayFolder: 03 Retail
+		lineageTag: 11111111-2222-3333-4444-555555555504
+
+	measure 'Ø AuM pro Kunde' =
+			VAR latestDate = MAXX(ALL(FactAuM), FactAuM[SnapshotDate])
+			VAR wealthCustomers = CALCULATE(DISTINCTCOUNT(FactAuM[CustomerKey]), FactAuM[SnapshotDate] = latestDate)
+			RETURN DIVIDE([AuM], wealthCustomers)
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 05 Wealth
+		lineageTag: 11111111-2222-3333-4444-555555555505
+
+	measure 'Wealth-Kunden' =
+			VAR latestDate = MAXX(ALL(FactAuM), FactAuM[SnapshotDate])
+			RETURN CALCULATE(DISTINCTCOUNT(FactAuM[CustomerKey]), FactAuM[SnapshotDate] = latestDate)
+		formatString: #.##0
+		displayFolder: 05 Wealth
+		lineageTag: 11111111-2222-3333-4444-555555555506
+
+	measure 'NPL-Exposure' =
+			CALCULATE(SUM(FactLoanPortfolio[Restschuld]), FactLoanPortfolio[IstNPL] = TRUE())
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 04 Corporate
+		lineageTag: 11111111-2222-3333-4444-555555555507
+
+	measure 'Anzahl Kredite' =
+			VAR latestDate = MAXX(ALL(FactLoanPortfolio), FactLoanPortfolio[SnapshotDate])
+			RETURN CALCULATE(DISTINCTCOUNT(FactLoanPortfolio[LoanKey]), FactLoanPortfolio[SnapshotDate] = latestDate)
+		formatString: #.##0
+		displayFolder: 04 Corporate
+		lineageTag: 11111111-2222-3333-4444-555555555508
+
+	measure 'Ø Kreditsumme' =
+			DIVIDE([Kreditvolumen aktuell], [Anzahl Kredite])
+		formatString: #.##0 €;-#.##0 €;–
+		displayFolder: 04 Corporate
+		lineageTag: 11111111-2222-3333-4444-555555555509
+
+	measure 'Corporate-Kunden' =
+			CALCULATE(DISTINCTCOUNT(DimCustomer[CustomerKey]), DimSegment[SegmentKey] = "COR")
+		formatString: #.##0
+		displayFolder: 04 Corporate
+		lineageTag: 11111111-2222-3333-4444-555555555510
+
+	measure 'CET1 aktuell' =
+			VAR latestDate = MAXX(ALL(FactRiskMetrics), FactRiskMetrics[SnapshotDate])
+			RETURN CALCULATE(SUM(FactRiskMetrics[CET1Quote]), FactRiskMetrics[SnapshotDate] = latestDate)
+		formatString: 0.00%
+		displayFolder: 06 Risk
+		lineageTag: 11111111-2222-3333-4444-555555555511
+
+	measure 'CET1 Puffer' =
+			[CET1 aktuell] - 0.105
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 06 Risk
+		lineageTag: 11111111-2222-3333-4444-555555555512
 
 	column Dummy
 		dataType: string

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
   "name": "slicer-year",
   "position": {
-    "x": 1220,
-    "y": 90,
-    "z": 300,
-    "height": 40,
-    "width": 200,
-    "tabOrder": 300
+    "x": 549,
+    "y": 215,
+    "z": 501,
+    "height": 45,
+    "width": 286,
+    "tabOrder": 501
   },
   "visual": {
     "visualType": "slicer",
@@ -119,6 +119,19 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
