@@ -11,7 +11,6 @@ expression fnLoadSheet =
 					Promoted
 		in
 			LoadSheet
-	meta [IsParameterQuery=false]
 
 /// === BRONZE (raw loads, no transformation) ===
 expression bronze_Segments      = fnLoadSheet("Segments")      meta [PBI_ResultType="Table"]
@@ -31,15 +30,12 @@ expression bronze_RiskMetrics   = fnLoadSheet("RiskMetrics")   meta [PBI_ResultT
 /// === SILVER (cleansing, enrichment, business rules) ===
 expression silver_Segments =
 		let Src = bronze_Segments, T = Table.TransformColumns(Src, {{"SegmentName", Text.Trim, type text}}) in T
-	meta [PBI_ResultType="Table"]
 
 expression silver_Industries =
 		let Src = bronze_Industries, T = Table.TransformColumns(Src, {{"IndustryName", Text.Trim, type text}}) in T
-	meta [PBI_ResultType="Table"]
 
 expression silver_Products =
 		let Src = bronze_Products, T = Table.TransformColumns(Src, {{"ProductName", Text.Trim, type text}}) in T
-	meta [PBI_ResultType="Table"]
 
 expression silver_GLAccounts =
 		let
@@ -48,7 +44,6 @@ expression silver_GLAccounts =
 				each if [AccountParent] = null then 1 else 2, Int64.Type)
 		in
 			WithLevel
-	meta [PBI_ResultType="Table"]
 
 expression silver_Branches =
 		let
@@ -56,11 +51,9 @@ expression silver_Branches =
 			Trimmed = Table.TransformColumns(Src, {{"City", Text.Trim, type text}, {"Region", Text.Trim, type text}})
 		in
 			Trimmed
-	meta [PBI_ResultType="Table"]
 
 expression silver_Employees =
 		let Src = bronze_Employees, T = Table.TransformColumns(Src, {{"EmployeeName", Text.Trim, type text}}) in T
-	meta [PBI_ResultType="Table"]
 
 expression silver_Customers =
 		let
@@ -70,7 +63,6 @@ expression silver_Customers =
 				each if [IsActive] then "Aktiv" else "Inaktiv", type text)
 		in
 			WithActiveText
-	meta [PBI_ResultType="Table"]
 
 expression silver_Accounts =
 		let
@@ -78,7 +70,6 @@ expression silver_Accounts =
 			Cleaned = Table.SelectRows(Src, each [InitialBalance] <> null)
 		in
 			Cleaned
-	meta [PBI_ResultType="Table"]
 
 expression silver_Transactions =
 		let
@@ -87,7 +78,6 @@ expression silver_Transactions =
 				each if [Amount] >= 0 then "Zufluss" else "Abfluss", type text)
 		in
 			WithSign
-	meta [PBI_ResultType="Table"]
 
 expression silver_LoanPortfolio =
 		let
@@ -96,13 +86,9 @@ expression silver_LoanPortfolio =
 				each if [IsNonPerforming] then "NPL" else "Performing", type text)
 		in
 			WithNPLFlag
-	meta [PBI_ResultType="Table"]
 
 expression silver_AuMSnapshots = bronze_AuMSnapshots
-	meta [PBI_ResultType="Table"]
 
 expression silver_GeneralLedger = bronze_GeneralLedger
-	meta [PBI_ResultType="Table"]
 
 expression silver_RiskMetrics = bronze_RiskMetrics
-	meta [PBI_ResultType="Table"]

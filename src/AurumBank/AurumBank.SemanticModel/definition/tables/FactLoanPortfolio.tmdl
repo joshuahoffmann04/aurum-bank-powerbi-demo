@@ -76,10 +76,10 @@ table FactLoanPortfolio
 					Silver = silver_LoanPortfolio,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"LoanKey", Int64.Type}, {"SnapshotDate", type date},
-						 {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type},
-						 {"SegmentKey", type text}, {"OriginalAmount", Currency.Type},
-						 {"OutstandingAmount", Currency.Type}, {"InterestRate", type number},
-						 {"MaturityDate", type date}, {"RatingGrade", type text},
-						 {"IsNonPerforming", type logical}, {"NPLKennzeichen", type text}})
+						{"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type},
+						{"SegmentKey", type text}, {"OriginalAmount", Currency.Type},
+						{"OutstandingAmount", Currency.Type}, {"InterestRate", type number},
+						{"MaturityDate", type date}, {"RatingGrade", type text},
+						{"IsNonPerforming", type logical}, {"NPLKennzeichen", type text}})
 				in
 					Typed

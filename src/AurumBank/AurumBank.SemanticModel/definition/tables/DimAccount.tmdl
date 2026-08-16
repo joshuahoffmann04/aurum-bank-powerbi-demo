@@ -38,7 +38,7 @@ table DimAccount
 					Silver = silver_GLAccounts,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"AccountKey", Int64.Type}, {"AccountCode", type text},
-						 {"AccountName", type text}, {"AccountCategory", type text},
-						 {"AccountParent", type text}, {"AccountLevel", Int64.Type}})
+						{"AccountName", type text}, {"AccountCategory", type text},
+						{"AccountParent", type text}, {"AccountLevel", Int64.Type}})
 				in
 					Typed

@@ -37,6 +37,6 @@ table FactRiskMetrics
 					Silver = silver_RiskMetrics,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"SnapshotDate", type date}, {"CET1Ratio", type number},
-						 {"LCR", type number}, {"NSFR", type number}, {"RWA", Currency.Type}})
+						{"LCR", type number}, {"NSFR", type number}, {"RWA", Currency.Type}})
 				in
 					Typed

@@ -57,12 +57,12 @@ table DimCustomer
 					Silver = silver_Customers,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"CustomerKey", Int64.Type}, {"CustomerName", type text},
-						 {"SegmentKey", type text}, {"IndustryKey", Int64.Type},
-						 {"BranchKey", Int64.Type}, {"AgeBand", type text},
-						 {"JoinDate", type date}, {"Region", type text},
-						 {"IsActive", type logical}, {"AktivStatus", type text}}),
+						{"SegmentKey", type text}, {"IndustryKey", Int64.Type},
+						{"BranchKey", Int64.Type}, {"AgeBand", type text},
+						{"JoinDate", type date}, {"Region", type text},
+						{"IsActive", type logical}, {"AktivStatus", type text}}),
 					Kept = Table.SelectColumns(Typed,
 						{"CustomerKey","CustomerName","SegmentKey","IndustryKey","BranchKey",
-						 "AgeBand","JoinDate","Region","AktivStatus"})
+						"AgeBand","JoinDate","Region","AktivStatus"})
 				in
 					Kept

@@ -35,6 +35,6 @@ table DimEmployee
 					Silver = silver_Employees,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"EmployeeKey", Int64.Type}, {"EmployeeName", type text},
-						 {"Role", type text}, {"BranchKey", Int64.Type}, {"HireDate", type date}})
+						{"Role", type text}, {"BranchKey", Int64.Type}, {"HireDate", type date}})
 				in
 					Typed

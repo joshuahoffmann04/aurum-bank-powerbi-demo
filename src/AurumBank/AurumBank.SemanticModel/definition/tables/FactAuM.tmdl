@@ -42,7 +42,7 @@ table FactAuM
 					Silver = silver_AuMSnapshots,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"SnapshotDate", type date}, {"CustomerKey", Int64.Type},
-						 {"EmployeeKey", Int64.Type}, {"AuMAmount", Currency.Type},
-						 {"AssetClass", type text}, {"NetInflow", Currency.Type}})
+						{"EmployeeKey", Int64.Type}, {"AuMAmount", Currency.Type},
+						{"AssetClass", type text}, {"NetInflow", Currency.Type}})
 				in
 					Typed

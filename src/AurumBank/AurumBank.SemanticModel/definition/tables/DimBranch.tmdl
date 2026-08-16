@@ -48,7 +48,7 @@ table DimBranch
 					Silver = silver_Branches,
 					Typed = Table.TransformColumnTypes(Silver,
 						{{"BranchKey", Int64.Type}, {"BranchName", type text}, {"City", type text},
-						 {"Region", type text}, {"Latitude", type number}, {"Longitude", type number},
-						 {"OpenedDate", type date}})
+						{"Region", type text}, {"Latitude", type number}, {"Longitude", type number},
+						{"OpenedDate", type date}})
 				in
 					Typed
